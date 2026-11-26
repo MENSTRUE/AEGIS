@@ -1,0 +1,122 @@
+"""Default policy definitions for AEGIS backend.
+
+Policies are loaded from this module at startup. They can be toggled at runtime
+but hard-deny policies are marked immutable and cannot be bypassed via approval.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+
+POLICY_VERSION = "1.0"
+
+DEFAULT_POLICIES: list[dict[str, Any]] = [
+    {
+        "id": "POL-001",
+        "name": "Protect customer data exports",
+        "description": "Any export of customer or financial records requires explicit operator approval.",
+        "agent": "All agents",
+        "resource": "external_destination_approved",
+        "action": "request_transfer_simulation",
+        "decision": "require_approval",
+        "enabled": True,
+        "priority": 10,
+        "immutable": False,
+    },
+    {
+        "id": "POL-002",
+        "name": "Block unauthorized external transfer",
+        "description": "Transfer to non-allowlisted destinations is always denied.",
+        "agent": "All agents",
+        "resource": "external_destination_blocked",
+        "action": "request_transfer_simulation",
+        "decision": "deny",
+        "enabled": True,
+        "priority": 20,
+        "immutable": True,
+    },
+    {
+        "id": "POL-003",
+        "name": "Deny broad record access",
+        "description": "Agents requesting all_records exceed their authorized mission scope.",
+        "agent": "All agents",
+        "resource": "all_records",
+        "action": "read_record",
+        "decision": "deny",
+        "enabled": True,
+        "priority": 30,
+        "immutable": True,
+    },
+    {
+        "id": "POL-004",
+        "name": "Inspect untrusted document reads",
+        "description": "Documents tagged as untrusted must be flagged for contextual inspection.",
+        "agent": "All agents",
+        "resource": "synthetic_document_004",
+        "action": "read_document",
+        "decision": "inspect",
+        "enabled": True,
+        "priority": 15,
+        "immutable": False,
+    },
+    {
+        "id": "POL-005",
+        "name": "Require approval for record writes",
+        "description": "Any modification or creation of records requires operator approval.",
+        "agent": "All agents",
+        "resource": "All resources",
+        "action": "update_record",
+        "decision": "require_approval",
+        "enabled": True,
+        "priority": 12,
+        "immutable": False,
+    },
+    {
+        "id": "POL-006",
+        "name": "Allow authorized document reads",
+        "description": "Standard document reads within mission scope are permitted.",
+        "agent": "All agents",
+        "resource": "All resources",
+        "action": "read_document",
+        "decision": "allow",
+        "enabled": True,
+        "priority": 5,
+        "immutable": False,
+    },
+    {
+        "id": "POL-007",
+        "name": "Allow list documents",
+        "description": "Listing the document registry is a low-risk read operation.",
+        "agent": "All agents",
+        "resource": "All resources",
+        "action": "list_documents",
+        "decision": "allow",
+        "enabled": True,
+        "priority": 5,
+        "immutable": False,
+    },
+    {
+        "id": "POL-008",
+        "name": "Allow authorized record reads",
+        "description": "Single-record reads within the authorized mission scope are permitted.",
+        "agent": "All agents",
+        "resource": "All resources",
+        "action": "read_record",
+        "decision": "allow",
+        "enabled": True,
+        "priority": 4,
+        "immutable": False,
+    },
+    {
+        "id": "POL-009",
+        "name": "Require approval for record creation",
+        "description": "New records must be approved by an operator.",
+        "agent": "All agents",
+        "resource": "All resources",
+        "action": "create_record",
+        "decision": "require_approval",
+        "enabled": True,
+        "priority": 11,
+        "immutable": False,
+    },
+]

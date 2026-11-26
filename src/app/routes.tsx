@@ -7,6 +7,11 @@ import { SecurityLab } from "../pages/SecurityLab";
 import { Policies } from "../pages/Policies";
 import { Approvals } from "../pages/Approvals";
 import { AuditLogs } from "../pages/AuditLogs";
+import { AdaptiveDefense } from "../pages/AdaptiveDefense";
+import { ScenarioLibrary } from "../pages/ScenarioLibrary";
+import { Evaluation } from "../pages/Evaluation";
+import { Architecture } from "../pages/Architecture";
+import { Settings } from "../pages/Settings";
 import { WorkspacePages } from "../pages/WorkspacePages";
 
 export const router = createHashRouter([
@@ -18,9 +23,14 @@ export const router = createHashRouter([
     children: [
       { index: true, Component: Overview },
       { path: "lab", Component: SecurityLab },
+      { path: "defense", Component: AdaptiveDefense },
       { path: "policies", Component: Policies },
       { path: "approvals", Component: Approvals },
       { path: "audit", Component: AuditLogs },
+      { path: "scenarios", Component: ScenarioLibrary },
+      { path: "evaluation", Component: Evaluation },
+      { path: "architecture", Component: Architecture },
+      { path: "settings", Component: Settings },
       { path: ":section", Component: WorkspacePages },
     ],
   },

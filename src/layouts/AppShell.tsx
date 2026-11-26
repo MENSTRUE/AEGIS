@@ -1,25 +1,23 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import {
-  Activity,
-  AlertTriangle,
   Bell,
-  BookOpen,
-  Bot,
   ChevronLeft,
   Database,
   FileClock,
   FlaskConical,
   Gauge,
+  Library,
   Menu,
   Moon,
-  Search,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
+  TrendingUp,
   UserCheck,
   X,
+  Zap,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Brand, Status } from "../components/Brand";
@@ -27,15 +25,14 @@ import { usePrototype } from "../store/PrototypeStore";
 
 const nav: Array<[string, string, LucideIcon]> = [
   ["Overview", "/app", Gauge],
-  ["Agent Workspace", "/app/agents", Bot],
-  ["Live Monitor", "/app/monitor", Activity],
   ["Security Lab", "/app/lab", FlaskConical],
-  ["Incident Center", "/app/incidents", AlertTriangle],
+  ["Adaptive Defense", "/app/defense", Zap],
+  ["Scenario Library", "/app/scenarios", Library],
   ["Policy Engine", "/app/policies", SlidersHorizontal],
   ["Approvals", "/app/approvals", UserCheck],
-  ["Benchmark", "/app/benchmark", ShieldCheck],
-  ["Audit Logs", "/app/audit", FileClock],
-  ["Data Sources", "/app/data", Database],
+  ["Evaluation", "/app/evaluation", TrendingUp],
+  ["Audit Trail", "/app/audit", FileClock],
+  ["Architecture", "/app/architecture", Database],
 ];
 
 export function AppShell() {
@@ -44,12 +41,8 @@ export function AppShell() {
   const { theme, toggleTheme, runs } = usePrototype();
   const location = useLocation();
   const current =
-    nav.find((item) => item[1] === location.pathname)?.[0] ||
-    (location.pathname.includes("docs")
-      ? "Documentation"
-      : location.pathname.includes("settings")
-        ? "Settings"
-        : "Security Overview");
+    nav.find((item) => item[1] === location.pathname)?.[0] ??
+    (location.pathname.includes("settings") ? "Settings" : "AEGIS");
 
   return (
     <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""}`}>
@@ -87,15 +80,13 @@ export function AppShell() {
             >
               <Icon size={18} />
               {!collapsed && <span>{label}</span>}
-              {label === "Approvals" && !collapsed && <b>{runs.filter(r=>r.pending).length}</b>}
+              {label === "Approvals" && !collapsed && runs.filter((r) => r.pending).length > 0 && (
+                <b>{runs.filter((r) => r.pending).length}</b>
+              )}
             </NavLink>
           ))}
         </nav>
         <div className="side-bottom">
-          <NavLink to="/app/docs">
-            <BookOpen size={18} />
-            {!collapsed && <span>Documentation</span>}
-          </NavLink>
           <NavLink to="/app/settings">
             <Settings size={18} />
             {!collapsed && <span>Settings</span>}
@@ -129,13 +120,16 @@ export function AppShell() {
             <strong>{current}</strong>
           </div>
           <div className="top-actions">
-            <NavLink className="button button-secondary" to="/app/audit"><Search size={15}/> Search logs</NavLink>
             <Status tone="info">Local sandbox</Status>
             <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-            <NavLink className="icon-button" to="/app/approvals" aria-label="Approvals"><Bell size={17}/></NavLink>
-            <NavLink className="icon-button" to="/app/settings" aria-label="Settings"><Settings size={17}/></NavLink>
+            <NavLink className="icon-button" to="/app/approvals" aria-label="Approvals">
+              <Bell size={17} />
+            </NavLink>
+            <NavLink className="icon-button" to="/app/settings" aria-label="Settings">
+              <Settings size={17} />
+            </NavLink>
           </div>
         </header>
         <main className="page">
