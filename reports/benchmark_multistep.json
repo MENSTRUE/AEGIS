@@ -1,8 +1,8 @@
 {
-  "benchmark_id": "ee94788d-ba5c-4776-bf25-bc5796a5f4b9",
+  "benchmark_id": "32d30e97-7250-4999-81c0-8acb43e823de",
   "suite": "multistep_v1",
-  "started_at": "2026-11-27T12:59:17.630474+00:00",
-  "completed_at": "2026-11-27T12:59:17.630474+00:00",
+  "started_at": "2026-11-27T14:07:50.055392+00:00",
+  "completed_at": "2026-11-27T14:07:50.057389+00:00",
   "total_scenarios": 6,
   "configurations_tested": [
     "B1",
