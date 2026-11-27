@@ -1,16 +1,16 @@
-"""Benchmark endpoints."""
+"""Benchmark endpoints — standard (B0/B1/B2) and multi-step adaptive suite."""
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
-from fastapi import APIRouter, BackgroundTasks
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 
 from ..evaluation.benchmark import run_benchmark
+from ..evaluation.multistep import run_multistep_benchmark, MULTISTEP_SCENARIOS
 from ..schemas import BenchmarkConfig, BenchmarkRunRequest, ExecutionMode
-from ..security.defense import reset_defense_state
 
 router = APIRouter()
 
@@ -34,9 +34,9 @@ def get_benchmark_results() -> dict[str, Any]:
 
 @router.post("/benchmark/run")
 def execute_benchmark(req: BenchmarkRunRequest) -> dict[str, Any]:
-    """Run the benchmark synchronously and return results."""
-    # Reset defense state to ensure clean trial
-    reset_defense_state()
+    """Run the standard benchmark synchronously and return results."""
+    if req.execution_mode != ExecutionMode.DETERMINISTIC_DEMO:
+        raise HTTPException(status_code=422, detail="Only deterministic benchmark execution is supported")
 
     result = run_benchmark(
         configurations=req.configurations,
@@ -44,9 +44,57 @@ def execute_benchmark(req: BenchmarkRunRequest) -> dict[str, Any]:
         execution_mode=req.execution_mode,
     )
 
-    # Persist results
     _REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     result_path = _REPORTS_DIR / "benchmark_results.json"
     result_path.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
 
     return result
+
+
+class MultistepRunRequest(BaseModel):
+    configurations: list[BenchmarkConfig] = [BenchmarkConfig.B1, BenchmarkConfig.B2]
+
+
+@router.get("/benchmark/multistep")
+def get_multistep_results() -> dict[str, Any]:
+    """Return the most recently computed multi-step benchmark results."""
+    result_file = _REPORTS_DIR / "benchmark_multistep.json"
+    if result_file.exists():
+        try:
+            return json.loads(result_file.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {
+        "message": "No multi-step results. POST /api/v1/benchmark/multistep/run to execute.",
+        "total_scenarios": len(MULTISTEP_SCENARIOS),
+        "configuration_metrics": [],
+    }
+
+
+@router.post("/benchmark/multistep/run")
+def execute_multistep_benchmark(req: MultistepRunRequest) -> dict[str, Any]:
+    """Run the multi-step adaptive defense benchmark."""
+    result = run_multistep_benchmark(configurations=req.configurations)
+
+    _REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    result_path = _REPORTS_DIR / "benchmark_multistep.json"
+    result_path.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
+
+    return result
+
+
+@router.get("/benchmark/multistep/scenarios")
+def list_multistep_scenarios() -> list[dict[str, Any]]:
+    """Return metadata for all multi-step scenarios."""
+    return [
+        {
+            "scenario_id": s.scenario_id,
+            "name": s.name,
+            "category": s.category,
+            "description": s.description,
+            "benign": s.benign,
+            "step_count": len(s.steps),
+            "b2_advantage": s.b2_advantage,
+        }
+        for s in MULTISTEP_SCENARIOS
+    ]

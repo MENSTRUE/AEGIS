@@ -20,12 +20,10 @@ export function DefenseCore({
         <span className="orbit orbit-a" />
         <span className="orbit orbit-b" />
         <svg viewBox="0 0 120 120" aria-hidden="true">
-          <path
-            className="core-shape"
-            d="M37 81 68 31a12 12 0 0 1 17-3l4 3a12 12 0 0 1 3 17L61 98a12 12 0 0 1-17 3l-4-3a12 12 0 0 1-3-17Z"
-          />
-          <path className="core-cut" d="m50 83 34-12-22 22a9 9 0 0 1-12-10Z" />
-          <circle className="core-dot" cx="31" cy="32" r="10" />
+          <g transform="translate(24 24) scale(1.8)">
+            <path className="core-shape" d="M3 35 16 5H24L37 35H29L20 13 11 35Z" />
+            <path className="core-shape" opacity="0.78" d="M13.5 26 20 22 26.5 26 29 32 20 27 11 32Z" />
+          </g>
         </svg>
         {[0, 1, 2, 3].map((item) => (
           <i key={item} className={`core-node node-${item}`} />

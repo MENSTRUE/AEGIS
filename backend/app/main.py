@@ -1,6 +1,9 @@
 """AEGIS FastAPI application entry point."""
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+from typing import AsyncIterator
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -9,12 +12,21 @@ from .config import settings
 from .storage.database import init_db
 from .api import health, runs, approvals, scenarios, audit, policies, benchmark, defense
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Initialize resources on startup."""
+    init_db()
+    yield
+
+
 app = FastAPI(
     title="AEGIS Security Platform",
     description="Adaptive Agentic AI Security Platform — local MVP backend",
     version="1.0.0",
     docs_url="/api/docs",
     redoc_url="/api/redoc",
+    lifespan=lifespan,
 )
 
 # CORS — restricted to configured local origins only
@@ -45,11 +57,6 @@ async def generic_exception_handler(request: Request, exc: Exception) -> JSONRes
         status_code=500,
         content={"error": "internal_server_error", "detail": str(exc)},
     )
-
-
-@app.on_event("startup")
-def startup() -> None:
-    init_db()
 
 
 @app.get("/")

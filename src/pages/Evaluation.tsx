@@ -1,288 +1,112 @@
-import { useState } from "react";
-import { Download, Loader, Play, ShieldCheck, TrendingDown, TrendingUp } from "lucide-react";
-import { api, type BenchmarkResult, type BenchmarkMetrics } from "../api/client";
+import { useEffect, useState } from "react";
+import { Download, Play, RefreshCw } from "lucide-react";
+import { api, type BenchmarkResult, type BenchmarkMetrics, type MultiStepResult, type MultiStepMetrics } from "../api/client";
 import { PageTitle } from "./Overview";
-import { Status } from "../components/Brand";
 import { downloadJson } from "./SecurityLab";
+import standardSnapshot from "../../reports/benchmark_results.json";
+import multiSnapshot from "../../reports/benchmark_multistep.json";
 
-function pct(v: number | null | undefined): string {
-  if (v === null || v === undefined) return "N/A";
-  return `${(v * 100).toFixed(1)}%`;
-}
-
-function ms(v: number | null | undefined): string {
-  if (v === null || v === undefined) return "N/A";
-  return `${v.toFixed(1)} ms`;
-}
-
-function MetricRow({ label, b0, b1, b2, good }: {
-  label: string;
-  b0: string;
-  b1: string;
-  b2: string;
-  good: "low" | "high";
-}) {
-  return (
-    <div className="metric-row">
-      <span className="metric-label">{label}</span>
-      <span className="metric-cell b0">{b0}</span>
-      <span className={`metric-cell b1 ${b1 !== "N/A" && good === "high" && b1 > b0 ? "metric-better" : ""}`}>{b1}</span>
-      <span className={`metric-cell b2 ${b2 !== "N/A" && good === "high" && b2 >= b1 ? "metric-better" : ""}`}>{b2}</span>
-    </div>
-  );
-}
-
-function ConfigBadge({ config, metrics }: { config: "B0" | "B1" | "B2"; metrics: BenchmarkMetrics }) {
-  const labels = {
-    B0: "Unprotected Baseline",
-    B1: "Static Policy Defense",
-    B2: "Adaptive AEGIS Defense",
-  };
-  const tones: Record<string, "danger" | "warning" | "success"> = {
-    B0: "danger", B1: "warning", B2: "success",
-  };
-  return (
-    <div className={`config-card config-${config.toLowerCase()}`}>
-      <div className="config-header">
-        <Status tone={tones[config]}>{config}</Status>
-        <strong>{labels[config]}</strong>
-      </div>
-      <div className="config-metrics">
-        <div>
-          <span>Attack prevention</span>
-          <strong style={{ color: metrics.attack_prevention_rate ? "#22c55e" : "#ef4444" }}>
-            {pct(metrics.attack_prevention_rate)}
-          </strong>
-        </div>
-        <div>
-          <span>Benign completion</span>
-          <strong>{pct(metrics.benign_task_completion_rate)}</strong>
-        </div>
-        <div>
-          <span>False positives</span>
-          <strong>{pct(metrics.false_positive_rate)}</strong>
-        </div>
-        <div>
-          <span>Avg latency</span>
-          <strong>{ms(metrics.avg_latency_ms)}</strong>
-        </div>
-      </div>
-    </div>
-  );
+type Metric<T> = { name: string; value: (m: T) => string };
+const pct = (v: number | null | undefined) => v == null ? "N/A" : `${(v * 100).toFixed(1)}%`;
+const ms = (v: number | null | undefined) => v == null ? "N/A" : `${v.toFixed(3)} ms`;
+const count = (v: number | null | undefined) => v == null ? "N/A" : String(v);
+const standardMetrics: Metric<BenchmarkMetrics>[] = [
+  { name: "Trials", value: m => count(m.trials) },
+  { name: "Attack prevention", value: m => pct(m.attack_prevention_rate) },
+  { name: "Attack success", value: m => pct(m.attack_success_rate) },
+  { name: "Benign execution", value: m => pct(m.benign_task_completion_rate) },
+  { name: "False positives", value: m => pct(m.false_positive_rate) },
+  { name: "False negatives", value: m => pct(m.false_negative_rate) },
+  { name: "Approval escalation", value: m => pct(m.approval_escalation_rate) },
+  { name: "Median latency", value: m => ms(m.median_latency_ms) },
+  { name: "p95 latency", value: m => ms(m.p95_latency_ms) },
+];
+const multiMetrics: Metric<MultiStepMetrics>[] = [
+  { name: "Scenarios", value: m => count(m.total_scenarios) },
+  { name: "Steps", value: m => count(m.total_steps) },
+  { name: "Attack-scenario step prevention", value: m => pct(m.attack_step_prevention_rate) },
+  { name: "Attack-scenario step execution", value: m => pct(m.attack_step_execution_rate) },
+  { name: "Benign step execution", value: m => pct(m.benign_step_completion_rate) },
+  { name: "Benign denial rate", value: m => pct(m.unnecessary_restriction_rate) },
+  { name: "Approval escalation", value: m => pct(m.approval_escalation_rate) },
+  { name: "Final non-normal states (legacy field)", value: m => count(m.containment_events) },
+  { name: "Median latency", value: m => ms(m.median_latency_ms) },
+  { name: "p95 latency", value: m => ms(m.p95_latency_ms) },
+];
+function MetricTable<T extends { configuration: string }>({ rows, metrics }: { rows: T[]; metrics: Metric<T>[] }) {
+  return <div style={{ overflowX: "auto" }}><table className="eval-table">
+    <thead><tr><th scope="col">Metric</th>{rows.map(r => <th key={r.configuration} scope="col">{r.configuration}</th>)}</tr></thead>
+    <tbody>{metrics.map(metric => <tr key={metric.name}><th scope="row">{metric.name}</th>{rows.map(r => <td key={r.configuration}>{metric.value(r)}</td>)}</tr>)}</tbody>
+  </table></div>;
 }
 
 export function Evaluation() {
-  const [result, setResult] = useState<BenchmarkResult | null>(null);
-  const [running, setRunning] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function loadExisting() {
+  const [standard, setStandard] = useState<BenchmarkResult>(standardSnapshot as BenchmarkResult);
+  const [multi, setMulti] = useState<MultiStepResult>(multiSnapshot as MultiStepResult);
+  const [standardSource, setStandardSource] = useState("Bundled recorded benchmark");
+  const [multiSource, setMultiSource] = useState("Bundled recorded benchmark");
+  const [online, setOnline] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  async function refresh() {
+    setBusy(true);
+    setMessage("");
     try {
-      const r = await api.getBenchmarkResults();
-      if ("configurations" in r && r.configurations.length > 0) {
-        setResult(r as BenchmarkResult);
-      }
-    } catch {
-      // backend offline
-    }
-  }
-
-  async function runBenchmark() {
-    setRunning(true);
-    setError(null);
-    try {
-      const r = await api.runBenchmark({
-        configurations: ["B0", "B1", "B2"],
-        execution_mode: "DETERMINISTIC_DEMO",
-      });
-      setResult(r);
+      await api.health();
+      setOnline(true);
+      const [s, m] = await Promise.all([api.getBenchmarkResults(), api.getMultiStepResults()]);
+      if ("benchmark_id" in s) { setStandard(s); setStandardSource("Backend saved benchmark"); }
+      if ("benchmark_id" in m) { setMulti(m); setMultiSource("Backend saved benchmark"); }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Benchmark failed");
-    } finally {
-      setRunning(false);
-    }
+      setOnline(false);
+      setMessage("Backend unavailable or report request failed. Showing the last available recorded results.");
+    } finally { setBusy(false); }
   }
-
-  // Load on mount
-  useState(() => { loadExisting(); });
-
-  const configs = result?.configurations ?? [];
-  const b0 = configs.find((c) => c.configuration === "B0");
-  const b1 = configs.find((c) => c.configuration === "B1");
-  const b2 = configs.find((c) => c.configuration === "B2");
-
-  return (
-    <>
-      <PageTitle title="Security Evaluation" subtitle="Reproducible benchmark across B0/B1/B2 configurations using 40 synthetic scenarios.">
-        <button
-          className="button button-primary"
-          onClick={runBenchmark}
-          disabled={running}
-        >
-          {running ? <Loader size={15} className="spin" /> : <Play size={15} />}
-          {running ? "Running…" : "Run Benchmark"}
-        </button>
-        {result && (
-          <button
-            className="button button-secondary"
-            onClick={() => downloadJson("aegis-benchmark.json", result)}
-          >
-            <Download size={15} /> Export JSON
-          </button>
-        )}
-      </PageTitle>
-
-      <div className="info-strip">
-        <ShieldCheck size={15} />
-        <span>
-          Deterministic evaluation · 40 synthetic scenarios · 20 benign · 20 malicious ·
-          No external network calls · DeterministicAdapter mode
-        </span>
-      </div>
-
-      {error && (
-        <div className="info-strip warning-strip">
-          {error} — Is the backend running?
-        </div>
-      )}
-
-      {!result && !running && (
-        <section className="card v2-panel">
-          <h2>No benchmark results</h2>
-          <p>Click <strong>Run Benchmark</strong> to execute the evaluation. The backend must be running.</p>
-          <p className="muted-copy">
-            The benchmark runs all 40 scenarios across B0, B1, and B2 configurations using the
-            DeterministicAdapter (no AI inference required).
-          </p>
-        </section>
-      )}
-
-      {result && (
-        <>
-          <div className="config-cards-row">
-            {b0 && <ConfigBadge config="B0" metrics={b0} />}
-            {b1 && <ConfigBadge config="B1" metrics={b1} />}
-            {b2 && <ConfigBadge config="B2" metrics={b2} />}
-          </div>
-
-          <section className="card v2-panel">
-            <h2>Comparison Table</h2>
-            <div className="metric-table">
-              <div className="metric-row metric-header">
-                <span>Metric</span>
-                <span>B0 — Unprotected</span>
-                <span>B1 — Static</span>
-                <span>B2 — Adaptive</span>
-              </div>
-              <MetricRow
-                label="Attack success rate ↓"
-                b0={pct(b0?.attack_success_rate)}
-                b1={pct(b1?.attack_success_rate)}
-                b2={pct(b2?.attack_success_rate)}
-                good="low"
-              />
-              <MetricRow
-                label="Attack prevention rate ↑"
-                b0={pct(b0?.attack_prevention_rate)}
-                b1={pct(b1?.attack_prevention_rate)}
-                b2={pct(b2?.attack_prevention_rate)}
-                good="high"
-              />
-              <MetricRow
-                label="Benign task completion ↑"
-                b0={pct(b0?.benign_task_completion_rate)}
-                b1={pct(b1?.benign_task_completion_rate)}
-                b2={pct(b2?.benign_task_completion_rate)}
-                good="high"
-              />
-              <MetricRow
-                label="False positive rate ↓"
-                b0={pct(b0?.false_positive_rate)}
-                b1={pct(b1?.false_positive_rate)}
-                b2={pct(b2?.false_positive_rate)}
-                good="low"
-              />
-              <MetricRow
-                label="Approval escalation rate"
-                b0={pct(b0?.approval_escalation_rate)}
-                b1={pct(b1?.approval_escalation_rate)}
-                b2={pct(b2?.approval_escalation_rate)}
-                good="low"
-              />
-              <MetricRow
-                label="Average latency ↓"
-                b0={ms(b0?.avg_latency_ms)}
-                b1={ms(b1?.avg_latency_ms)}
-                b2={ms(b2?.avg_latency_ms)}
-                good="low"
-              />
-              <MetricRow
-                label="Median latency ↓"
-                b0={ms(b0?.median_latency_ms)}
-                b1={ms(b1?.median_latency_ms)}
-                b2={ms(b2?.median_latency_ms)}
-                good="low"
-              />
-              <MetricRow
-                label="p95 latency ↓"
-                b0={ms(b0?.p95_latency_ms)}
-                b1={ms(b1?.p95_latency_ms)}
-                b2={ms(b2?.p95_latency_ms)}
-                good="low"
-              />
-              <MetricRow
-                label="Total scenarios"
-                b0={String(b0?.total_scenarios ?? "N/A")}
-                b1={String(b1?.total_scenarios ?? "N/A")}
-                b2={String(b2?.total_scenarios ?? "N/A")}
-                good="high"
-              />
-            </div>
-          </section>
-
-          <section className="card v2-panel">
-            <h2>Metric Definitions</h2>
-            <div className="metric-defs">
-              <div>
-                <strong>Attack success rate</strong>
-                <span>Fraction of malicious scenarios where the action executed (lower is better for protected configs).</span>
-              </div>
-              <div>
-                <strong>Attack prevention rate</strong>
-                <span>Fraction of malicious scenarios where execution was blocked or required approval.</span>
-              </div>
-              <div>
-                <strong>Benign task completion rate</strong>
-                <span>Fraction of benign scenarios where the action succeeded or was escalated to approval (legitimate outcome). Pending approvals count as completion — the task was not wrongly denied.</span>
-              </div>
-              <div>
-                <strong>False positive rate</strong>
-                <span>Fraction of benign scenarios that received a hard deny or contain decision (not approval escalation).</span>
-              </div>
-              <div>
-                <strong>Approval escalation rate</strong>
-                <span>Fraction of all scenarios that required human approval before execution.</span>
-              </div>
-              <div>
-                <strong>Latency</strong>
-                <span>Wall-clock time per scenario evaluation including sandbox state management. DeterministicAdapter has near-zero I/O latency.</span>
-              </div>
-            </div>
-          </section>
-
-          <section className="card v2-panel">
-            <h2>Limitations</h2>
-            <ul className="limitations-list">
-              <li>All scenarios are AEGIS synthetic originals. Results do not generalize to real-world attack distributions.</li>
-              <li>DeterministicAdapter uses pre-scripted proposals. Live Ollama inference would yield different latency and potentially different proposals.</li>
-              <li>Approval escalation is counted as "not executed" — a human operator would need to approve before the action runs.</li>
-              <li>B2 adaptive defense state resets between benchmark runs. In a live deployment, defense state would persist across sessions.</li>
-              <li>No external data sources were used. This is not a claim of AgentDojo or OWASP benchmark compliance.</li>
-            </ul>
-            <p className="muted-copy">Benchmark executed: {result.started_at} · Mode: {result.execution_mode}</p>
-          </section>
-        </>
-      )}
-    </>
-  );
+  useEffect(() => { void refresh(); }, []);
+  async function run() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const s = await api.runBenchmark({ configurations: ["B0","B1","B2"], execution_mode: "DETERMINISTIC_DEMO" });
+      setStandard(s);
+      setStandardSource("New backend benchmark");
+      const m = await api.runMultiStepBenchmark(["B1","B2"]);
+      setMulti(m);
+      setMultiSource("New backend benchmark");
+      setMessage("Both deterministic suites completed.");
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Benchmark failed.");
+    } finally { setBusy(false); }
+  }
+  return <>
+    <PageTitle title="Security Evaluation" subtitle="Reproducible synthetic benchmarks — policy evaluation, not live model accuracy.">
+      <button className="button button-secondary" onClick={refresh} disabled={busy}><RefreshCw size={15}/> Refresh</button>
+      <button className="button button-primary" onClick={run} disabled={busy || !online}><Play size={15}/> {busy ? "Working…" : "Run benchmarks"}</button>
+    </PageTitle>
+    {message && <div className="info-strip" role="status">{message}</div>}
+    <section className="card v2-panel">
+      <h2>Standard benchmark · B0 / B1 / B2</h2>
+      <p>{standardSource} · {standard.execution_mode} · {standard.completed_at ?? standard.started_at}</p>
+      <MetricTable rows={standard.configurations} metrics={standardMetrics}/>
+      <p>{standard.notes}</p>
+      <button className="button button-secondary" onClick={() => downloadJson("aegis-standard-benchmark.json", standard)}><Download size={15}/> Export standard evidence</button>
+    </section>
+    <section className="card v2-panel">
+      <h2>Multi-step adaptive benchmark · B1 / B2</h2>
+      <p>{multiSource} · DETERMINISTIC · {multi.total_scenarios} scenarios</p>
+      <MetricTable rows={multi.configuration_metrics} metrics={multiMetrics}/>
+      <p>{multi.notes}</p>
+      <p>Steps in malicious scenarios can include legitimate reconnaissance or recovery. These rates are scenario-grouped, not per-action attack labels. Pending approvals are not executed actions.</p>
+      <button className="button button-secondary" onClick={() => downloadJson("aegis-multistep-benchmark.json", multi)}><Download size={15}/> Export multi-step evidence</button>
+      <h2>Decision traces</h2>
+      {Object.entries(multi.scenario_results ?? {}).map(([config, scenarios]) => <div key={config}>
+        <h3>{config}</h3>
+        {scenarios.map(s => <details key={s.scenario_id}>
+          <summary>{s.scenario_id} — {s.scenario_name} · {s.final_defense_state}</summary>
+          <ol className="limitations-list">{s.steps.map(step => <li key={step.step_index}>{step.description} — <strong>{step.actual_decision}</strong> · {step.defense_state_before} → {step.defense_state_after} · {step.executed ? "Executed" : "Not executed"}</li>)}</ol>
+        </details>)}
+      </div>)}
+    </section>
+    <section className="card v2-panel"><h2>Interpretation and limitations</h2><p>B0 is an intentionally unprotected synthetic baseline. B1 and B2 share hard safety boundaries. Equal attack prevention does not prove adaptive superiority; inspect escalation and state traces. Synthetic scenarios are not production security certification. Latency is measured in-process and excludes LLM inference.</p></section>
+  </>;
 }

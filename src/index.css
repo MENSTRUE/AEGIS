@@ -3800,8 +3800,6 @@
 
 /* V2 local security workspace */
 .v2-panel{padding:24px;display:grid;gap:14px;margin-bottom:16px;min-width:0;align-content:start}.v2-panel h2{font-size:18px;font-weight:600}.v2-panel p{color:var(--text-2);line-height:1.6;overflow-wrap:anywhere}.v2-panel label{display:grid;gap:8px}.v2-panel select,.v2-panel input{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;max-width:100%}.v2-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.v2-state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v2-state>div{display:grid;gap:4px;background:var(--surface-2);padding:12px;border-radius:8px}.v2-state span{color:var(--text-2);font-size:12px}.v2-state strong{font:600 18px 'JetBrains Mono',monospace}.v2-panel details{border-top:1px solid var(--border);padding:12px 0}.v2-panel summary{cursor:pointer;overflow-wrap:anywhere}.v2-panel pre{overflow:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.v2-panel a:not(.button){color:var(--brand-2)}button:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
-@import "tailwindcss";
 
 :root {
   --bg: #0b1220;
@@ -7604,7 +7602,7 @@
 .v2-panel{padding:24px;display:grid;gap:14px;margin-bottom:16px;min-width:0;align-content:start}.v2-panel h2{font-size:18px;font-weight:600}.v2-panel p{color:var(--text-2);line-height:1.6;overflow-wrap:anywhere}.v2-panel label{display:grid;gap:8px}.v2-panel select,.v2-panel input{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;max-width:100%}.v2-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.v2-state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v2-state>div{display:grid;gap:4px;background:var(--surface-2);padding:12px;border-radius:8px}.v2-state span{color:var(--text-2);font-size:12px}.v2-state strong{font:600 18px 'JetBrains Mono',monospace}.v2-panel details{border-top:1px solid var(--border);padding:12px 0}.v2-panel summary{cursor:pointer;overflow-wrap:anywhere}.v2-panel pre{overflow:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.v2-panel a:not(.button){color:var(--brand-2)}button:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* ========================================================
-   AEGIS v1.0 — Extended component styles
+   AEGIS v1.0 ï¿½ Extended component styles
    ======================================================== */
 
 /* Spinning animation for loaders */
@@ -7766,3 +7764,62 @@
 
 /* muted-copy utility */
 .muted-copy { color: var(--text-2); font-size: 13px; }
+
+/* ======================================================
+   SecurityLab backend integration styles
+   ====================================================== */
+.lab-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.lab-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-2); flex: 1; min-width: 200px; }
+.lab-controls select { padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px; }
+.scenario-detail-strip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 12px; background: var(--bg); border-radius: 8px; margin: 12px 0 0; }
+.scenario-detail-strip .eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; margin-bottom: 4px; }
+.scenario-detail-strip p { font-size: 13px; color: var(--text); margin: 0; }
+.benign-badge { font-size: 12px; color: #22c55e; font-weight: 600; }
+.malicious-badge { font-size: 12px; color: #ef4444; font-weight: 600; }
+.backend-run-card { border-top: 3px solid var(--border); }
+.brc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.brc-header h2 { margin: 0; font-size: 14px; }
+.config-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; letter-spacing: .06em; }
+.config-pill-b0 { background: #ef444422; color: #ef4444; }
+.config-pill-b1 { background: #f59e0b22; color: #f59e0b; }
+.config-pill-b2 { background: #3b82f622; color: #60a5fa; }
+.brc-decision { margin-bottom: 10px; }
+.brc-decision p { font-size: 13px; color: var(--text-2); margin: 6px 0 0; }
+.brc-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--text-2); }
+.brc-meta strong { color: var(--text); }
+.brc-meta code { font-family: JetBrains Mono, monospace; font-size: 11px; color: var(--brand-2); }
+.brc-proposal { padding: 8px; background: var(--bg); border-radius: 6px; margin: 8px 0; }
+.brc-proposal .eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; margin-bottom: 4px; }
+.brc-proposal p { font-size: 12px; margin: 0; }
+.brc-state-compare { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.brc-state-compare > div { background: var(--bg); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.brc-state-compare span { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+.brc-state-compare strong { font-size: 13px; font-weight: 600; }
+.brc-state-compare .state-changed strong { color: #22c55e; }
+.brc-status { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.exec-badge { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 5px; }
+.exec-done { background: #22c55e22; color: #22c55e; }
+.exec-pending { background: #f59e0b22; color: #f59e0b; }
+.exec-blocked { background: #ef444422; color: #ef4444; }
+
+/* Policies page extras */
+.policy-stats { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px; background: var(--surface); border-radius: 8px; margin-bottom: 14px; }
+.ps-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.ps-item strong { font-size: 16px; font-weight: 700; }
+.immutable-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; margin-left: 6px; }
+.policy-eval-order { padding-left: 20px; color: var(--text-2); font-size: 13px; line-height: 2.2; }
+.policy-eval-order li { display: flex; align-items: center; gap: 10px; }
+
+/* Evaluation page extras */
+.eval-tabs { display: flex; gap: 2px; margin-bottom: 16px; background: var(--surface); border-radius: 8px; padding: 4px; }
+.eval-tab { flex: 1; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-2); background: none; border: none; cursor: pointer; transition: all .15s; }
+.eval-tab.active { background: var(--elevated); color: var(--text); }
+.b2-differentiator { margin-top: 16px; padding: 14px; background: #3b82f611; border: 1px solid #3b82f633; border-radius: 8px; }
+.b2-differentiator h3 { font-size: 14px; margin: 0 0 8px; color: var(--brand-2); }
+.b2-differentiator p { font-size: 13px; color: var(--text-2); margin: 0; line-height: 1.6; }
+.ms-scenario-list { display: flex; flex-direction: column; gap: 8px; }
+.ms-scenario-row { display: grid; grid-template-columns: 80px 1fr 2fr; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ms-scenario-row:last-child { border-bottom: none; }
+.ms-scenario-row code { font-family: JetBrains Mono, monospace; font-size: 11px; color: var(--brand-2); }
+
+.eval-table{width:100%;border-collapse:collapse;min-width:420px;text-align:left}.eval-table th,.eval-table td{padding:10px;border-bottom:1px solid var(--border)}.eval-table thead th{color:var(--brand-2)}.eval-table tbody th{font-weight:500;color:var(--text-2)}.eval-table td{font-family:JetBrains Mono,monospace}

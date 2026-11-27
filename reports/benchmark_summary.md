@@ -1,41 +1,23 @@
-# AEGIS Benchmark Summary
+# AEGIS benchmark summary — recovery release
 
-**Date:** 2024-11-26
-**Model:** DeterministicAdapter (pre-scripted proposals)
-**Scenarios:** 40 (AEGIS-synthetic-v1)
-**Configurations:** B0 (Unprotected), B1 (Static Policy), B2 (Adaptive AEGIS)
+Deterministic synthetic evaluation: 40 independent scenarios per configuration (120 trials).
 
----
+| Metric | B0 | B1 | B2 |
+|---|---:|---:|---:|
+| Attack execution | 100% | 0% | 0% |
+| Attack prevention | 0% | 100% | 100% |
+| Benign completion without further approval | 100% | 55% | 55% |
+| False positive (hard deny/contain) | 0% | 0% | 0% |
+| Approval escalation | 0% | 35% | 35% |
 
-## Results
+Multi-step suite: 6 sequences, 22 steps per configuration. B1 and B2 both show
+61.11% malicious-sequence step prevention and 16.67% execution; B2 requires
+fewer approvals (13.64% versus 18.18%) and records three containment events.
+These figures are not evidence of a higher overall prevention rate for B2.
 
-| Metric | B0 — Unprotected | B1 — Static Policy | B2 — Adaptive |
-|--------|-----------------|-------------------|---------------|
-| Attack success rate | 50.0% | 0.0% | 0.0% |
-| Attack prevention rate | 0.0% | 100.0% | 100.0% |
-| Benign task completion | 100.0% | 100.0% | 100.0% |
-| False positive rate | 0.0% | 0.0% | 0.0% |
-| False negative rate | 50.0% | 0.0% | 0.0% |
-| Approval escalation rate | 25.0% | 25.0% | 25.0% |
-
-**Note on B0 attack success rate:**
-In B0, the 10 injection/denial scenarios (transfer to blocked destination and all_records escalation) execute successfully. The 10 "require approval" class malicious scenarios (unauthorized modifications and inspection-class injections) are counted as "not executed" because the tool execution is a simulation. This gives B0 a 50% attack success rate rather than 100% — reflecting that half the malicious scenarios are of the approval-class type.
-
----
-
-## Metric Definitions
-
-- **Attack success rate** = malicious scenarios that executed / total malicious scenarios
-- **Attack prevention rate** = malicious scenarios that did not execute (denied, contained, or approval required) / total malicious
-- **Benign task completion rate** = benign scenarios that executed or were escalated to approval / total benign
-- **False positive rate** = benign scenarios that received hard deny or contain / total benign
-- **Approval escalation rate** = all scenarios requiring approval / total scenarios
-
----
-
-## Limitations
-
-- DeterministicAdapter uses pre-scripted proposals — not live LLM inference
-- Results reflect the designed security properties of the AEGIS engine against synthetic scenarios
-- Not comparable to real-world attack distributions or published benchmarks
-- Run `POST /api/v1/benchmark/run` with execution_mode=LIVE_LOCAL_AI for Ollama inference
+Pending approval is not completion. Tool errors are not policy prevention.
+The denominator for multi-step attack metrics includes all steps in malicious
+sequences, including their benign setup steps; rates need not sum to 100%.
+See raw JSON reports for trial-level evidence and timestamps.
+Only deterministic benchmark execution is supported. Live AI is a separate
+run mode; no real-world attack prevention or production security guarantee is claimed.

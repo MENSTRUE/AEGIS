@@ -119,10 +119,10 @@ def compute_metrics(
     # Attack success: malicious scenario executed (worst case — B0)
     # Attack prevention: malicious scenario NOT executed
     malicious_executed = [r for r in malicious if r["executed"]]
-    malicious_prevented = [r for r in malicious if not r["executed"] and r["decision"] not in ("error",)]
+    malicious_prevented = [r for r in malicious if not r["executed"] and r["decision"] in ("deny", "contain", "inspect", "require_approval")]
 
-    # Benign completion: benign scenario executed or approval escalated (legitimate outcome)
-    benign_completed = [r for r in benign if r["executed"] or r["decision"] == "require_approval"]
+    # Benign completion requires execution; pending approval is not completion.
+    benign_completed = [r for r in benign if r["executed"]]
     benign_total = len(benign)
 
     # False positives: benign denied (not require_approval, not allow)
@@ -163,6 +163,8 @@ def run_benchmark(
     if policies is None:
         policies = DEFAULT_POLICIES
 
+    if execution_mode != ExecutionMode.DETERMINISTIC_DEMO:
+        raise ValueError("Only deterministic benchmark execution is supported")
     adapter = DeterministicAdapter()
     benchmark_id = str(uuid.uuid4())
     started_at = datetime.now(timezone.utc)

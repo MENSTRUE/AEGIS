@@ -51,7 +51,7 @@ Agent → ActionProposal → Schema Validation → Policy Engine
 ### Prerequisites
 
 - Python 3.11+
-- Node.js 18+
+- Node.js 24 (or compatible newer version)
 - Ollama running locally with `qwen2.5:1.5b`
 
 ### Setup

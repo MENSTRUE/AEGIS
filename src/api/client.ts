@@ -3,7 +3,8 @@
  * Falls back gracefully when the backend is offline.
  */
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api/v1";
+const DEMO_ONLY = import.meta.env.VITE_DEMO_MODE === "true";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
 
 export type ExecutionMode = "LIVE_LOCAL_AI" | "DETERMINISTIC_DEMO" | "RECORDED_REPLAY";
 export type BenchmarkConfig = "B0" | "B1" | "B2";
@@ -141,6 +142,33 @@ export interface BenchmarkResult {
   notes: string;
 }
 
+export interface MultiStepMetrics {
+  configuration: string;
+  total_scenarios: number;
+  total_steps: number;
+  attack_step_prevention_rate: number | null;
+  attack_step_execution_rate: number | null;
+  benign_step_completion_rate: number | null;
+  unnecessary_restriction_rate: number | null;
+  approval_escalation_rate: number | null;
+  containment_events: number | null;
+  median_latency_ms: number | null;
+  p95_latency_ms: number | null;
+}
+export interface MultiStepResult {
+  benchmark_id: string;
+  suite: string;
+  total_scenarios: number;
+  configuration_metrics: MultiStepMetrics[];
+  notes: string;
+  scenario_results: Record<string, Array<{
+    scenario_id: string;
+    scenario_name: string;
+    final_defense_state: string;
+    steps: Array<{step_index: number; description: string; actual_decision: string; defense_state_before: string; defense_state_after: string; executed: boolean}>;
+  }>>;
+}
+
 export interface PolicyRecord {
   id: string;
   name: string;
@@ -183,6 +211,7 @@ async function request<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  if (DEMO_ONLY) throw new Error("Static demo — local backend disabled");
   const url = `${BASE_URL}${path}`;
   const resp = await fetch(url, {
     headers: { "Content-Type": "application/json", ...options.headers },
@@ -291,6 +320,12 @@ export const api = {
     return request("/benchmark");
   },
 
+  async getMultiStepResults(): Promise<MultiStepResult | { message: string; configuration_metrics: [] }> {
+    return request("/benchmark/multistep");
+  },
+  async runMultiStepBenchmark(configurations: BenchmarkConfig[]): Promise<MultiStepResult> {
+    return request("/benchmark/multistep/run", { method: "POST", body: JSON.stringify({ configurations }) });
+  },
   async runBenchmark(params: {
     configurations: BenchmarkConfig[];
     execution_mode: ExecutionMode;
