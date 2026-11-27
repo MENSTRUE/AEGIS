@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { DEMO_ONLY } from "../api/client";
 import { CheckCircle, Loader, RefreshCw, Server, Settings as SettingsIcon, XCircle } from "lucide-react";
 import { useBackend } from "../hooks/useBackend";
 import { PageTitle } from "./Overview";
@@ -73,7 +73,7 @@ export function Settings() {
 
         {!ready && status === "offline" && (
           <div className="settings-offline-hint">
-            <p>Backend is not running. Start it with:</p>
+            <p>{DEMO_ONLY ? "This public build disables backend access. Clone the repository and run the local build for Live AI." : "Backend is not running. Start it with:"}</p>
             <pre className="json-view">{`cd backend
 .venv\\Scripts\\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`}</pre>
             <p className="muted-copy">The Security Lab will use deterministic demo mode without the backend.</p>

@@ -3,7 +3,7 @@
  * Polls the /ready endpoint and exposes connection state to the UI.
  */
 import { useEffect, useState, useCallback } from "react";
-import { api, type ReadyResponse } from "../api/client";
+import { api, DEMO_ONLY, type ReadyResponse } from "../api/client";
 
 export type BackendStatus = "unknown" | "online" | "offline" | "degraded";
 
@@ -22,6 +22,10 @@ export function useBackend(pollInterval = 30000): BackendState {
   const [checking, setChecking] = useState(false);
 
   const check = useCallback(async () => {
+    if (DEMO_ONLY) {
+      setStatus("offline"); setReady(null); setError("Public browser demo — backend disabled");
+      return;
+    }
     setChecking(true);
     try {
       const r = await api.ready();
@@ -43,6 +47,7 @@ export function useBackend(pollInterval = 30000): BackendState {
 
   useEffect(() => {
     check();
+    if (DEMO_ONLY || pollInterval <= 0) return;
     const timer = setInterval(check, pollInterval);
     return () => clearInterval(timer);
   }, [check, pollInterval]);

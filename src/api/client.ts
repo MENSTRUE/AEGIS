@@ -3,7 +3,7 @@
  * Falls back gracefully when the backend is offline.
  */
 
-const DEMO_ONLY = import.meta.env.VITE_DEMO_MODE === "true";
+export const DEMO_ONLY = import.meta.env.VITE_DEMO_MODE === "true";
 const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
 
 export type ExecutionMode = "LIVE_LOCAL_AI" | "DETERMINISTIC_DEMO" | "RECORDED_REPLAY";

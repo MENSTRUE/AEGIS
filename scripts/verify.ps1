@@ -41,19 +41,17 @@ Check "Frontend build" {
 }
 
 if (Test-Path $Python) {
-    Check "Backend unit tests" {
-        Set-Location $Backend
-        & $Python -m pytest tests/test_security_engine.py -q 2>&1 | Select-Object -Last 5
-        Set-Location $Root
-    }
-
-    Check "Backend API tests" {
-        Set-Location $Backend
-        & $Python -m pytest tests/test_api.py -q 2>&1 | Select-Object -Last 5
-        Set-Location $Root
+    Check "All backend tests" {
+        Push-Location $Backend
+        try {
+            & $Python -m pytest tests -q
+        } finally {
+            Pop-Location
+        }
     }
 } else {
-    Write-Host "[Backend tests] SKIPPED — virtual environment not found. Run setup.ps1 first." -ForegroundColor Yellow
+    Write-Host "[Backend tests] FAILED — virtual environment not found. Run setup.ps1 first." -ForegroundColor Red
+    $Failed++
 }
 
 # Check Ollama

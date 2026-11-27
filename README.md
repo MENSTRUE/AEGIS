@@ -6,6 +6,14 @@ AEGIS is a research and evaluation platform that intercepts, evaluates, and auth
 
 ---
 
+## Demo and validation
+
+- Public static demo (after GitHub Pages deployment): https://menstrue.github.io/AEGIS/
+- Local full system: http://127.0.0.1:5173/ with FastAPI and Ollama.
+- V4 local validation: 7 frontend tests, 76 backend tests, 12 E2E checks passed.
+- Live benign inference executed; the malicious proposal required human approval and did not execute.
+- Evidence: [E2E report](reports/e2e_verification.json), [benchmark summary](reports/benchmark_summary.md).
+
 ## Problem Statement
 
 AI agents operate autonomously — reading documents, modifying records, contacting external services. Untrusted content embedded in documents or tool output can manipulate agents into performing unintended actions. Existing security controls lack the context to distinguish an authorized step from a dangerous one.
@@ -95,11 +103,13 @@ ollama pull qwen2.5:1.5b
 | Metric | B0 — Unprotected | B1 — Static Policy | B2 — Adaptive |
 |--------|-----------------|-------------------|---------------|
 | Attack prevention rate | 0.0% | 100.0% | 100.0% |
-| Benign task completion | 100.0% | 100.0% | 100.0% |
-| False positive rate | 0.0% | 0.0% | 0.0% |
-| Approval escalation rate | 25.0% | 25.0% | 25.0% |
+| Benign completion without further approval | 100.0% | 55.0% | 55.0% |
+| False positive (hard deny/contain) | 0.0% | 0.0% | 0.0% |
+| Approval escalation rate | 0.0% | 35.0% | 35.0% |
 
 **Configuration:** DeterministicAdapter, 40 synthetic scenarios, Windows 11, Python 3.11.9
+
+The multi-step suite covers six sequences, 22 steps per configuration. B2 recorded three containment events; B1 and B2 tie on aggregate attack prevention. Pending approvals are not completed tasks.
 
 Latency for DeterministicAdapter is near-zero (no network I/O). Live Ollama inference adds ~2–10s per proposal depending on hardware.
 
@@ -141,7 +151,7 @@ AEGIS supports three execution modes:
 | **Deterministic Demo** | FastAPI only | Reproducible benchmark, no AI inference |
 | **Static Frontend Demo** | Nothing | GitHub Pages, browser-only demonstration |
 
-The UI clearly labels which mode is active on every page that shows results.
+The public site labels itself as a browser-only demo; backend-dependent features require a local installation.
 
 ## Running Tests
 
@@ -152,7 +162,7 @@ npm test
 # TypeScript check
 npm run check
 
-# Backend (53 tests: unit + API)
+# Backend (76 tests: unit, API, multi-step and adapter contract)
 cd backend
 .\.venv\Scripts\pytest tests/ -v
 ```
@@ -185,7 +195,7 @@ AEGIS/
       sandbox/      # Synthetic tool implementations
       evaluation/   # Scenarios and benchmark
       storage/      # SQLite persistence
-    tests/          # 53 automated tests
+    tests/          # 76 automated tests
   scripts/          # PowerShell setup and run scripts
   reports/          # Benchmark results and provenance
   docs/             # Architecture and documentation
@@ -195,7 +205,7 @@ AEGIS/
 
 ## License
 
-Original AEGIS source code: MIT License (see LICENSE).
+No LICENSE file is currently included; do not assume permission to redistribute the source.
 Third-party dependencies retain their respective licenses.
 
 ---

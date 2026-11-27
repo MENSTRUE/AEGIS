@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Brand, Status } from "../components/Brand";
+import { DEMO_ONLY } from "../api/client";
 import { usePrototype } from "../store/PrototypeStore";
 
 const nav: Array<[string, string, LucideIcon]> = [
@@ -120,7 +121,7 @@ export function AppShell() {
             <strong>{current}</strong>
           </div>
           <div className="top-actions">
-            <Status tone="info">Local sandbox</Status>
+            <Status tone="info">{DEMO_ONLY ? "Browser demo" : "Local sandbox"}</Status>
             <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
@@ -133,6 +134,7 @@ export function AppShell() {
           </div>
         </header>
         <main className="page">
+          {DEMO_ONLY && <div className="release-demo-note" role="note"><strong>Public browser demo.</strong> Synthetic local scenarios and recorded benchmark evidence only. Live Ollama, SQLite persistence and backend operations require the local installation.</div>}
           <Outlet />
         </main>
       </div>

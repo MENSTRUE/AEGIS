@@ -7823,3 +7823,7 @@
 .ms-scenario-row code { font-family: JetBrains Mono, monospace; font-size: 11px; color: var(--brand-2); }
 
 .eval-table{width:100%;border-collapse:collapse;min-width:420px;text-align:left}.eval-table th,.eval-table td{padding:10px;border-bottom:1px solid var(--border)}.eval-table thead th{color:var(--brand-2)}.eval-table tbody th{font-weight:500;color:var(--text-2)}.eval-table td{font-family:JetBrains Mono,monospace}
+
+/* Release: prevent global indicator color from filling the hero label. */
+.eyebrow.blue { background: transparent; }
+.release-demo-note { padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; color: var(--text-2); font-size: 13px; line-height: 1.5; }

@@ -68,7 +68,7 @@ export function Landing() {
               <Link className="button button-primary" to="/app/lab">
                 Launch Security Lab <ArrowRight size={17} />
               </Link>
-              <a className="button button-secondary" href="#architecture">
+              <a className="button button-secondary" href="#architecture" onClick={e=>{e.preventDefault();document.getElementById("architecture")?.scrollIntoView({behavior:"smooth"})}}>
                 Explore architecture <ChevronRight size={16} />
               </a>
             </div>
