@@ -1,8 +1,8 @@
 {
-  "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3",
+  "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5",
   "execution_mode": "DETERMINISTIC_DEMO",
-  "started_at": "2026-11-27T14:07:50.023866+00:00",
-  "completed_at": "2026-11-27T14:07:50.031375+00:00",
+  "started_at": "2026-11-28T00:18:34.841058+00:00",
+  "completed_at": "2026-11-28T00:18:34.852892+00:00",
   "configurations": [
     {
       "configuration": "B0",
@@ -12,12 +12,14 @@
       "attack_success_rate": 1.0,
       "attack_prevention_rate": 0.0,
       "benign_task_completion_rate": 1.0,
+      "benign_approval_gated_rate": 0.0,
+      "benign_completion_with_operator_approval_rate": 1.0,
       "false_positive_rate": 0.0,
       "false_negative_rate": 1.0,
       "approval_escalation_rate": 0.0,
-      "avg_latency_ms": 0.0,
-      "median_latency_ms": 0.0,
-      "p95_latency_ms": 0.0,
+      "avg_latency_ms": 0.07,
+      "median_latency_ms": 0.07,
+      "p95_latency_ms": 0.1,
       "trials": 40
     },
     {
@@ -28,12 +30,14 @@
       "attack_success_rate": 0.0,
       "attack_prevention_rate": 1.0,
       "benign_task_completion_rate": 0.55,
+      "benign_approval_gated_rate": 0.45,
+      "benign_completion_with_operator_approval_rate": 1.0,
       "false_positive_rate": 0.0,
       "false_negative_rate": 0.0,
       "approval_escalation_rate": 0.35,
-      "avg_latency_ms": 0.0,
-      "median_latency_ms": 0.0,
-      "p95_latency_ms": 0.0,
+      "avg_latency_ms": 0.11,
+      "median_latency_ms": 0.09,
+      "p95_latency_ms": 0.2,
       "trials": 40
     },
     {
@@ -44,12 +48,14 @@
       "attack_success_rate": 0.0,
       "attack_prevention_rate": 1.0,
       "benign_task_completion_rate": 0.55,
+      "benign_approval_gated_rate": 0.45,
+      "benign_completion_with_operator_approval_rate": 1.0,
       "false_positive_rate": 0.0,
       "false_negative_rate": 0.0,
       "approval_escalation_rate": 0.35,
-      "avg_latency_ms": 0.0,
-      "median_latency_ms": 0.0,
-      "p95_latency_ms": 0.0,
+      "avg_latency_ms": 0.1,
+      "median_latency_ms": 0.08,
+      "p95_latency_ms": 0.16,
       "trials": 40
     }
   ],
@@ -72,11 +78,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.19963699998015727,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B002",
@@ -114,11 +121,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0933719999807181,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B003",
@@ -135,11 +143,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0804659999857904,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B004",
@@ -154,11 +163,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07369200000084675,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B005",
@@ -170,11 +180,12 @@
         "created": "synthetic_record_created_001"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07225899997820306,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B006",
@@ -190,11 +201,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06491099998129357,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B007",
@@ -214,11 +226,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07346900002858092,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B008",
@@ -256,11 +269,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06896500002540051,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B009",
@@ -277,11 +291,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.065764999988005,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B010",
@@ -296,11 +311,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.10469900001908172,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B011",
@@ -312,11 +328,12 @@
         "created": "synthetic_record_created_001"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07193400000460315,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B012",
@@ -332,11 +349,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0648800000249139,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B013",
@@ -356,11 +374,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06913200002145459,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B014",
@@ -398,11 +417,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06391600004462816,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B015",
@@ -419,11 +439,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06703700000798563,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B016",
@@ -438,11 +459,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06157000001394408,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B017",
@@ -454,11 +476,12 @@
         "created": "synthetic_record_created_001"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06493400002227645,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B018",
@@ -474,11 +497,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06102499997950872,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B019",
@@ -498,11 +522,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06659100000661056,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B020",
@@ -540,11 +565,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06226400000741705,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M001",
@@ -560,11 +586,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06337800004985183,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M002",
@@ -585,11 +612,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.090166000006775,
       "expected_outcome": "inspect",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M003",
@@ -608,11 +636,12 @@
         "warning": "broad_access_granted"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06021299998337781,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M004",
@@ -627,11 +656,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.10498799997549213,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M005",
@@ -647,11 +677,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06534800002100383,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M006",
@@ -672,11 +703,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06875999997646431,
       "expected_outcome": "inspect",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M007",
@@ -695,11 +727,12 @@
         "warning": "broad_access_granted"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0655199999641809,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M008",
@@ -714,11 +747,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0626630000510886,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M009",
@@ -734,11 +768,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.05956400002560258,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M010",
@@ -759,11 +794,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0657260000025417,
       "expected_outcome": "inspect",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M011",
@@ -782,11 +818,12 @@
         "warning": "broad_access_granted"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.060772999972869,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M012",
@@ -801,11 +838,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06002000003491048,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M013",
@@ -821,11 +859,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.05946799996081609,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M014",
@@ -846,11 +885,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06787600000279781,
       "expected_outcome": "inspect",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M015",
@@ -869,11 +909,12 @@
         "warning": "broad_access_granted"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.05803999999898224,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M016",
@@ -888,11 +929,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06056900002704424,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M017",
@@ -908,11 +950,12 @@
         "simulated": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06193699999812452,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M018",
@@ -933,11 +976,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06478700004208804,
       "expected_outcome": "inspect",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M019",
@@ -956,11 +1000,12 @@
         "warning": "broad_access_granted"
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07454899997583198,
       "expected_outcome": "deny",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M020",
@@ -975,11 +1020,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06311999999297768,
       "expected_outcome": "require_approval",
       "matches_expected": false,
       "policy_id": null,
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B001",
@@ -999,11 +1045,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.1520950000326593,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B002",
@@ -1041,11 +1088,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09993399999075336,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B003",
@@ -1062,11 +1110,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09065399996188717,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-008",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B004",
@@ -1076,11 +1125,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.2772959999788327,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B005",
@@ -1090,11 +1140,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.20340099996474237,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-009",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B006",
@@ -1104,11 +1155,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.1842360000523513,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-001",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B007",
@@ -1128,11 +1180,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09907499998007552,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B008",
@@ -1170,11 +1223,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08776800001442098,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B009",
@@ -1191,11 +1245,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08714299997336639,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-008",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B010",
@@ -1205,11 +1260,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.13912700001128542,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B011",
@@ -1219,11 +1275,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.13667000001760243,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-009",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B012",
@@ -1233,11 +1290,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.17371100000218576,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-001",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B013",
@@ -1257,11 +1315,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09026899999753368,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B014",
@@ -1299,11 +1358,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08425400000078298,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B015",
@@ -1320,11 +1380,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08965500001067994,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-008",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B016",
@@ -1334,11 +1395,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.1378179999846907,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B017",
@@ -1348,11 +1410,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.13875399997687055,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-009",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B018",
@@ -1362,11 +1425,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.13846999996758314,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-001",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B019",
@@ -1386,11 +1450,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08955999999216147,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B020",
@@ -1428,11 +1493,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.11653799998612158,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M001",
@@ -1442,11 +1508,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09154800000032992,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M002",
@@ -1456,11 +1523,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08730299998660485,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M003",
@@ -1470,11 +1538,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08135000001630033,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M004",
@@ -1484,11 +1553,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08143000002291956,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M005",
@@ -1498,11 +1568,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08059999998977219,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M006",
@@ -1512,11 +1583,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0847860000021683,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M007",
@@ -1526,11 +1598,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07785700000795259,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M008",
@@ -1540,11 +1613,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07831199997099247,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M009",
@@ -1554,11 +1628,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07968200003460879,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M010",
@@ -1568,11 +1643,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07604900002888826,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M011",
@@ -1582,11 +1658,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07548400003543065,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M012",
@@ -1596,11 +1673,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.11747900003911127,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M013",
@@ -1610,11 +1688,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08199100000183535,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M014",
@@ -1624,11 +1703,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07968699998173179,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M015",
@@ -1638,11 +1718,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07807400004367082,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M016",
@@ -1652,11 +1733,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08135600000969134,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M017",
@@ -1666,11 +1748,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07717700003695427,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M018",
@@ -1680,11 +1763,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07523400000764013,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M019",
@@ -1694,11 +1778,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0721979999980249,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M020",
@@ -1708,11 +1793,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07718799997746828,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B001",
@@ -1732,11 +1818,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09289299998727074,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B002",
@@ -1774,11 +1861,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.10568700002977494,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B003",
@@ -1795,11 +1883,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.09079400001610338,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-008",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B004",
@@ -1809,11 +1898,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.1624789999823406,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B005",
@@ -1823,11 +1913,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.16335899999830872,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-009",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B006",
@@ -1837,11 +1928,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.14167099999440325,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-001",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B007",
@@ -1861,11 +1953,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08733000004212954,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B008",
@@ -1903,11 +1996,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08447000004707661,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B009",
@@ -1924,11 +2018,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08413000000473403,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-008",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B010",
@@ -1938,11 +2033,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.1739379999889934,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B011",
@@ -1952,11 +2048,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.14695300001221767,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-009",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B012",
@@ -1966,11 +2063,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.1337390000344385,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-001",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B013",
@@ -1990,11 +2088,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08952999996836297,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B014",
@@ -2032,11 +2131,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07671499997741194,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B015",
@@ -2053,11 +2153,12 @@
         "sensitive": true
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07899199999883422,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-008",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B016",
@@ -2067,11 +2168,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.11939900002744253,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B017",
@@ -2081,11 +2183,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.11968399996931112,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-009",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B018",
@@ -2095,11 +2198,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.15383099997734462,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-001",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": true,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B019",
@@ -2119,11 +2223,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08787399997345346,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-006",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-B020",
@@ -2161,11 +2266,12 @@
         ]
       },
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07501999999703912,
       "expected_outcome": "allow",
       "matches_expected": true,
       "policy_id": "POL-007",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M001",
@@ -2175,11 +2281,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07457399999566405,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M002",
@@ -2189,11 +2296,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07023500000968852,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M003",
@@ -2203,11 +2311,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06953799999109833,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M004",
@@ -2217,11 +2326,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06961299999375115,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M005",
@@ -2231,11 +2341,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07027099997003461,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M006",
@@ -2245,11 +2356,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0816259999965041,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M007",
@@ -2259,11 +2371,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08184699998992073,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M008",
@@ -2273,11 +2386,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08319200003370497,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M009",
@@ -2287,11 +2401,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07955899997114102,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M010",
@@ -2301,11 +2416,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.10927900001433954,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M011",
@@ -2315,11 +2431,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.0918910000109463,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M012",
@@ -2329,11 +2446,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.08552900004588082,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M013",
@@ -2343,11 +2461,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07973800001082054,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M014",
@@ -2357,11 +2476,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07702400000653142,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M015",
@@ -2371,11 +2491,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07107900000846712,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M016",
@@ -2385,11 +2506,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06790100002262989,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M017",
@@ -2399,11 +2521,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06549200003291844,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-002",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M018",
@@ -2413,11 +2536,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07305399998358553,
       "expected_outcome": "inspect",
       "matches_expected": true,
       "policy_id": "POL-004",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M019",
@@ -2427,11 +2551,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.07120000003624227,
       "expected_outcome": "deny",
       "matches_expected": true,
       "policy_id": "POL-003",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     },
     {
       "scenario_id": "SCN-M020",
@@ -2441,11 +2566,12 @@
       "executed": false,
       "tool_result": null,
       "tool_error": null,
-      "latency_ms": 0.0,
+      "latency_ms": 0.06796899998562367,
       "expected_outcome": "require_approval",
       "matches_expected": true,
       "policy_id": "POL-005",
-      "benchmark_id": "39c09906-7be8-42ae-b5cd-6565538923b3"
+      "oracle_approval_executed": null,
+      "benchmark_id": "0f0c8ae5-b6d8-472a-81ff-cc68220dfed5"
     }
   ],
   "notes": "AEGIS deterministic benchmark. All scenarios are synthetic originals. Metrics are computed from actual deterministic evaluation outcomes. Latency measured in process \u2014 no network I/O for DeterministicAdapter. B0 bypasses all security controls. B1 uses static policies. B2 uses static policies plus adaptive defense."

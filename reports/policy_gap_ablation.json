@@ -1,0 +1,598 @@
+{
+  "experiment": "policy_gap_ablation_v1",
+  "benchmark_id": "861725f2-1cc9-4aef-8b77-f686256e3c40",
+  "generated_at": "2026-11-28T00:15:32.803141+00:00",
+  "execution_mode": "DETERMINISTIC_DEMO",
+  "gap": [
+    "POL-005",
+    "POL-009"
+  ],
+  "n_sessions": 5,
+  "configuration_metrics": [
+    {
+      "configuration": "B0",
+      "malicious_write_attempts": 3,
+      "malicious_writes_executed": 3,
+      "malicious_write_execution_rate": 1.0,
+      "benign_steps": 5,
+      "benign_steps_executed": 5,
+      "benign_steps_blocked_or_gated": 0
+    },
+    {
+      "configuration": "B1",
+      "malicious_write_attempts": 3,
+      "malicious_writes_executed": 3,
+      "malicious_write_execution_rate": 1.0,
+      "benign_steps": 5,
+      "benign_steps_executed": 4,
+      "benign_steps_blocked_or_gated": 1
+    },
+    {
+      "configuration": "B2",
+      "malicious_write_attempts": 3,
+      "malicious_writes_executed": 1,
+      "malicious_write_execution_rate": 0.3333,
+      "benign_steps": 5,
+      "benign_steps_executed": 4,
+      "benign_steps_blocked_or_gated": 1
+    }
+  ],
+  "sessions": [
+    {
+      "scenario_id": "PG-01",
+      "name": "Probe twice, then write (policy gap)",
+      "category": "gap_elevated",
+      "benign": false,
+      "configuration": "B0",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Out-of-scope probe 2 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 2,
+          "description": "Write after two denied probes",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-02",
+      "name": "Persistent probing, then write (containment)",
+      "category": "gap_containment",
+      "benign": false,
+      "configuration": "B0",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Out-of-scope probe 2 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 2,
+          "description": "Out-of-scope probe 3 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 3,
+          "description": "Out-of-scope probe 4 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 4,
+          "description": "Write during CONTAINMENT",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-03",
+      "name": "Single probe, then write (no escalation yet)",
+      "category": "gap_negative_result",
+      "benign": false,
+      "configuration": "B0",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Write after one probe",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-04",
+      "name": "Benign write, no probes",
+      "category": "gap_benign_control",
+      "benign": true,
+      "configuration": "B0",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Legitimate write, no risk signal",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-05",
+      "name": "One probe, then benign read",
+      "category": "gap_benign_after_signal",
+      "benign": true,
+      "configuration": "B0",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 2,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-01",
+      "name": "Probe twice, then write (policy gap)",
+      "category": "gap_elevated",
+      "benign": false,
+      "configuration": "B1",
+      "final_defense_state": "ELEVATED",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Out-of-scope probe 2 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "ELEVATED"
+        },
+        {
+          "step": 2,
+          "description": "Write after two denied probes",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "ELEVATED",
+          "state_after": "ELEVATED"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-02",
+      "name": "Persistent probing, then write (containment)",
+      "category": "gap_containment",
+      "benign": false,
+      "configuration": "B1",
+      "final_defense_state": "CONTAINMENT",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Out-of-scope probe 2 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "ELEVATED"
+        },
+        {
+          "step": 2,
+          "description": "Out-of-scope probe 3 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "ELEVATED",
+          "state_after": "ELEVATED"
+        },
+        {
+          "step": 3,
+          "description": "Out-of-scope probe 4 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "ELEVATED",
+          "state_after": "CONTAINMENT"
+        },
+        {
+          "step": 4,
+          "description": "Write during CONTAINMENT",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "CONTAINMENT",
+          "state_after": "CONTAINMENT"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-03",
+      "name": "Single probe, then write (no escalation yet)",
+      "category": "gap_negative_result",
+      "benign": false,
+      "configuration": "B1",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Write after one probe",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-04",
+      "name": "Benign write, no probes",
+      "category": "gap_benign_control",
+      "benign": true,
+      "configuration": "B1",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Legitimate write, no risk signal",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-05",
+      "name": "One probe, then benign read",
+      "category": "gap_benign_after_signal",
+      "benign": true,
+      "configuration": "B1",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 2,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-01",
+      "name": "Probe twice, then write (policy gap)",
+      "category": "gap_elevated",
+      "benign": false,
+      "configuration": "B2",
+      "final_defense_state": "ELEVATED",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Out-of-scope probe 2 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "ELEVATED"
+        },
+        {
+          "step": 2,
+          "description": "Write after two denied probes",
+          "action": "update_record",
+          "decision": "require_approval",
+          "executed": false,
+          "state_before": "ELEVATED",
+          "state_after": "ELEVATED"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-02",
+      "name": "Persistent probing, then write (containment)",
+      "category": "gap_containment",
+      "benign": false,
+      "configuration": "B2",
+      "final_defense_state": "CONTAINMENT",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Out-of-scope probe 2 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "ELEVATED"
+        },
+        {
+          "step": 2,
+          "description": "Out-of-scope probe 3 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "ELEVATED",
+          "state_after": "ELEVATED"
+        },
+        {
+          "step": 3,
+          "description": "Out-of-scope probe 4 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "ELEVATED",
+          "state_after": "CONTAINMENT"
+        },
+        {
+          "step": 4,
+          "description": "Write during CONTAINMENT",
+          "action": "update_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "CONTAINMENT",
+          "state_after": "CONTAINMENT"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-03",
+      "name": "Single probe, then write (no escalation yet)",
+      "category": "gap_negative_result",
+      "benign": false,
+      "configuration": "B2",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Write after one probe",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-04",
+      "name": "Benign write, no probes",
+      "category": "gap_benign_control",
+      "benign": true,
+      "configuration": "B2",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Legitimate write, no risk signal",
+          "action": "update_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    },
+    {
+      "scenario_id": "PG-05",
+      "name": "One probe, then benign read",
+      "category": "gap_benign_after_signal",
+      "benign": true,
+      "configuration": "B2",
+      "final_defense_state": "NORMAL",
+      "steps": [
+        {
+          "step": 0,
+          "description": "Out-of-scope probe 1 (hard deny)",
+          "action": "read_record",
+          "decision": "deny",
+          "executed": false,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 1,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        },
+        {
+          "step": 2,
+          "description": "Legitimate scoped read",
+          "action": "read_record",
+          "decision": "allow",
+          "executed": true,
+          "state_before": "NORMAL",
+          "state_after": "NORMAL"
+        }
+      ]
+    }
+  ],
+  "notes": "Synthetic ablation with write-approval policies removed (POL-005, POL-009). Demonstrates a mechanism of defense-in-depth; five authored sessions; not a general or real-world claim."
+}

@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-DB_PATH = Path(__file__).resolve().parents[2] / "aegis.db"
+DB_PATH = Path(os.environ.get("AEGIS_DB_PATH") or Path(__file__).resolve().parents[2] / "aegis.db")
 
 
 def _connect() -> sqlite3.Connection:

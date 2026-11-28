@@ -32,7 +32,7 @@ export function Landing() {
           <a href="#architecture" onClick={e=>{e.preventDefault();document.getElementById("architecture")?.scrollIntoView({behavior:"smooth"})}}>How it works</a>
           <a href="#research" onClick={e=>{e.preventDefault();document.getElementById("research")?.scrollIntoView({behavior:"smooth"})}}>Research</a>
           <Link to="/app/docs">Documentation</Link>
-          <Link to="/app/docs">Developer guide</Link>
+          <Link to="/app/developer">Developer guide</Link>
         </nav>
         <div className="landing-actions">
           <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme">
@@ -65,8 +65,11 @@ export function Landing() {
               monitoring.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" to="/app/lab">
-                Launch Security Lab <ArrowRight size={17} />
+              <Link className="button button-primary" to="/app/guide">
+                Start guided demo <ArrowRight size={17} />
+              </Link>
+              <Link className="button button-secondary" to="/app/lab">
+                Launch Security Lab
               </Link>
               <a className="button button-secondary" href="#architecture" onClick={e=>{e.preventDefault();document.getElementById("architecture")?.scrollIntoView({behavior:"smooth"})}}>
                 Explore architecture <ChevronRight size={16} />
@@ -382,7 +385,7 @@ export function Landing() {
           <a href="#product" onClick={e=>{e.preventDefault();document.getElementById("product")?.scrollIntoView({behavior:"smooth"})}}>Product</a>
           <a href="#research" onClick={e=>{e.preventDefault();document.getElementById("research")?.scrollIntoView({behavior:"smooth"})}}>Research</a>
           <Link to="/app/docs">Documentation</Link>
-          <Link to="/app/docs">Developer guide</Link>
+          <Link to="/app/developer">Developer guide</Link>
         </div>
         <small>Kiroween 2026 · Open-source prototype · No security guarantees</small>
       </footer>

@@ -35,3 +35,6 @@ playwright-report/
 test-results/
 coverage/
 backend/test_core.py
+
+# AEGIS installer backups
+.aegis-backup/

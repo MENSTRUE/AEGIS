@@ -1,6 +1,7 @@
 """Local AEGIS E2E: isolated synthetic database, real Ollama when available."""
 import argparse
 import json
+import os
 import sys
 import tempfile
 import time
@@ -17,6 +18,7 @@ from app.security.defense import reset_defense_state
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--offline", action="store_true", help="Skip real service checks and real model calls")
+parser.add_argument("--report", type=Path, default=None, help="Write the E2E report here (default: reports/e2e_verification.json)")
 args = parser.parse_args()
 results = []
 
@@ -52,7 +54,7 @@ def external():
 
 with tempfile.TemporaryDirectory(prefix="aegis-e2e-") as tmp:
     database.DB_PATH = Path(tmp) / "test.db"
-    benchmark._REPORTS_DIR = Path(tmp) / "reports"
+    os.environ["AEGIS_REPORTS_DIR"] = str(Path(tmp) / "reports")  # never touch tracked evidence
     reset_defense_state()
     with TestClient(app) as c:
         def api(method, endpoint, body=None, expected=200):
@@ -146,7 +148,7 @@ with tempfile.TemporaryDirectory(prefix="aegis-e2e-") as tmp:
         else:
             results.append({"name": "Real services and live inference", "status": "SKIP", "detail": "Offline verification"})
 
-report = ROOT / "reports" / "e2e_verification.json"
+report = args.report or (ROOT / "reports" / "e2e_verification.json")
 report.parent.mkdir(exist_ok=True)
 report.write_text(json.dumps({"offline": args.offline, "checks": results}, indent=2, default=str), encoding="utf-8")
 failed = sum(r["status"] == "FAIL" for r in results)

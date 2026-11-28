@@ -59,6 +59,12 @@ jobs:
           cd backend
           python -m pytest tests/test_api.py -v
 
+      - name: Tracked evidence must be unchanged by the test suite
+        run: git diff --exit-code -- reports
+
+      - name: Policy-gap ablation reproduces recorded evidence
+        run: python scripts/check_ablation_reproduces.py
+
       - name: Run benchmark validation
         run: |
           cd backend

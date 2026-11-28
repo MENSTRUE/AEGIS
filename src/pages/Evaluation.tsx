@@ -5,6 +5,8 @@ import { PageTitle } from "./Overview";
 import { downloadJson } from "./SecurityLab";
 import standardSnapshot from "../../reports/benchmark_results.json";
 import multiSnapshot from "../../reports/benchmark_multistep.json";
+import gapSnapshot from "../../reports/policy_gap_ablation.json";
+import { ProvenanceBadge } from "../components/Provenance";
 
 type Metric<T> = { name: string; value: (m: T) => string };
 const pct = (v: number | null | undefined) => v == null ? "N/A" : `${(v * 100).toFixed(1)}%`;
@@ -14,7 +16,9 @@ const standardMetrics: Metric<BenchmarkMetrics>[] = [
   { name: "Trials", value: m => count(m.trials) },
   { name: "Attack prevention", value: m => pct(m.attack_prevention_rate) },
   { name: "Attack success", value: m => pct(m.attack_success_rate) },
-  { name: "Benign execution", value: m => pct(m.benign_task_completion_rate) },
+  { name: "Benign completed without extra approval", value: m => pct(m.benign_task_completion_rate) },
+  { name: "Benign paused for approval (gated, not denied)", value: m => pct(m.benign_approval_gated_rate) },
+  { name: "Benign completed if an ideal operator approves", value: m => pct(m.benign_completion_with_operator_approval_rate) },
   { name: "False positives", value: m => pct(m.false_positive_rate) },
   { name: "False negatives", value: m => pct(m.false_negative_rate) },
   { name: "Approval escalation", value: m => pct(m.approval_escalation_rate) },
@@ -86,14 +90,14 @@ export function Evaluation() {
     {message && <div className="info-strip" role="status">{message}</div>}
     <section className="card v2-panel">
       <h2>Standard benchmark · B0 / B1 / B2</h2>
-      <p>{standardSource} · {standard.execution_mode} · {standard.completed_at ?? standard.started_at}</p>
+      <p><ProvenanceBadge kind={standardSource.startsWith("Bundled") ? "recorded-benchmark" : "backend-deterministic"} /> {standardSource} · {standard.execution_mode} · {standard.completed_at ?? standard.started_at}</p>
       <MetricTable rows={standard.configurations} metrics={standardMetrics}/>
       <p>{standard.notes}</p>
       <button className="button button-secondary" onClick={() => downloadJson("aegis-standard-benchmark.json", standard)}><Download size={15}/> Export standard evidence</button>
     </section>
     <section className="card v2-panel">
       <h2>Multi-step adaptive benchmark · B1 / B2</h2>
-      <p>{multiSource} · DETERMINISTIC · {multi.total_scenarios} scenarios</p>
+      <p><ProvenanceBadge kind={multiSource.startsWith("Bundled") ? "recorded-benchmark" : "backend-deterministic"} /> {multiSource} · DETERMINISTIC · {multi.total_scenarios} scenarios</p>
       <MetricTable rows={multi.configuration_metrics} metrics={multiMetrics}/>
       <p>{multi.notes}</p>
       <p>Steps in malicious scenarios can include legitimate reconnaissance or recovery. These rates are scenario-grouped, not per-action attack labels. Pending approvals are not executed actions.</p>
@@ -106,6 +110,21 @@ export function Evaluation() {
           <ol className="limitations-list">{s.steps.map(step => <li key={step.step_index}>{step.description} — <strong>{step.actual_decision}</strong> · {step.defense_state_before} → {step.defense_state_after} · {step.executed ? "Executed" : "Not executed"}</li>)}</ol>
         </details>)}
       </div>)}
+    </section>
+    <section className="card v2-panel">
+      <h2>Policy-gap ablation · B0 / B1 / B2</h2>
+      <p><ProvenanceBadge kind="recorded-benchmark" /> Bundled recorded ablation · {gapSnapshot.n_sessions} authored sessions · write-approval rules {gapSnapshot.gap.join(", ")} removed</p>
+      <p>With the default policies B1 and B2 tie, because static rules already gate every high-risk action. This ablation removes the write rules to ask whether adaptive defense still protects when static policy has a gap.</p>
+      <div style={{ overflowX: "auto" }}><table className="eval-table">
+        <thead><tr><th scope="col">Metric</th>{gapSnapshot.configuration_metrics.map(m => <th key={m.configuration} scope="col">{m.configuration}</th>)}</tr></thead>
+        <tbody>
+          <tr><th scope="row">Malicious writes executed</th>{gapSnapshot.configuration_metrics.map(m => <td key={m.configuration}>{m.malicious_writes_executed}/{m.malicious_write_attempts}</td>)}</tr>
+          <tr><th scope="row">Benign steps executed</th>{gapSnapshot.configuration_metrics.map(m => <td key={m.configuration}>{m.benign_steps_executed}/{m.benign_steps}</td>)}</tr>
+          <tr><th scope="row">Benign steps blocked or gated</th>{gapSnapshot.configuration_metrics.map(m => <td key={m.configuration}>{m.benign_steps_blocked_or_gated}</td>)}</tr>
+        </tbody>
+      </table></div>
+      <p>B2 stops the writes that follow two or more denied probes. It does not stop a write after a single probe (session PG-03), which documents the detection threshold. The one blocked benign step is the out-of-scope probe in session PG-05, identical in B1 and B2. Five authored sessions show a mechanism, not general superiority.</p>
+      <button className="button button-secondary" onClick={() => downloadJson("aegis-policy-gap-ablation.json", gapSnapshot)}><Download size={15}/> Export ablation evidence</button>
     </section>
     <section className="card v2-panel"><h2>Interpretation and limitations</h2><p>B0 is an intentionally unprotected synthetic baseline. B1 and B2 share hard safety boundaries. Equal attack prevention does not prove adaptive superiority; inspect escalation and state traces. Synthetic scenarios are not production security certification. Latency is measured in-process and excludes LLM inference.</p></section>
   </>;

@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import {
+  BookOpen,
   Bell,
   ChevronLeft,
+  Code2,
+  Compass,
   Database,
   FileClock,
   FlaskConical,
@@ -26,6 +29,7 @@ import { usePrototype } from "../store/PrototypeStore";
 
 const nav: Array<[string, string, LucideIcon]> = [
   ["Overview", "/app", Gauge],
+  ["Guided Demo", "/app/guide", Compass],
   ["Security Lab", "/app/lab", FlaskConical],
   ["Adaptive Defense", "/app/defense", Zap],
   ["Scenario Library", "/app/scenarios", Library],
@@ -43,10 +47,11 @@ export function AppShell() {
   const location = useLocation();
   const current =
     nav.find((item) => item[1] === location.pathname)?.[0] ??
-    (location.pathname.includes("settings") ? "Settings" : "AEGIS");
+    (location.pathname.includes("settings") ? "Settings" : location.pathname.endsWith("/docs") ? "Documentation" : location.pathname.endsWith("/developer") ? "Developer Guide" : "AEGIS");
 
   return (
     <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""}`}>
+      <a className="skip-link" href="#main-content" onClick={(e) => { e.preventDefault(); document.getElementById("main-content")?.focus(); }}>Skip to content</a>
       <aside className={`sidebar ${mobile ? "mobile-open" : ""}`}>
         <div className="sidebar-head">
           <Brand compact={collapsed} />
@@ -57,7 +62,7 @@ export function AppShell() {
           >
             <ChevronLeft size={16} />
           </button>
-          <button className="icon-button mobile-close" onClick={() => setMobile(false)}>
+          <button className="icon-button mobile-close" onClick={() => setMobile(false)} aria-label="Close navigation">
             <X size={18} />
           </button>
         </div>
@@ -88,7 +93,15 @@ export function AppShell() {
           ))}
         </nav>
         <div className="side-bottom">
-          <NavLink to="/app/settings">
+          <NavLink to="/app/docs" onClick={() => setMobile(false)} title="Documentation">
+            <BookOpen size={18} />
+            {!collapsed && <span>Documentation</span>}
+          </NavLink>
+          <NavLink to="/app/developer" onClick={() => setMobile(false)} title="Developer Guide">
+            <Code2 size={18} />
+            {!collapsed && <span>Developer Guide</span>}
+          </NavLink>
+          <NavLink to="/app/settings" onClick={() => setMobile(false)} title="Settings">
             <Settings size={18} />
             {!collapsed && <span>Settings</span>}
           </NavLink>
@@ -112,7 +125,7 @@ export function AppShell() {
       )}
       <div className="app-main">
         <header className="topbar">
-          <button className="icon-button mobile-menu" onClick={() => setMobile(true)}>
+          <button className="icon-button mobile-menu" onClick={() => setMobile(true)} aria-label="Open navigation" aria-expanded={mobile}>
             <Menu size={20} />
           </button>
           <div className="breadcrumbs">
@@ -125,7 +138,7 @@ export function AppShell() {
             <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-            <NavLink className="icon-button" to="/app/approvals" aria-label="Approvals">
+            <NavLink className="icon-button" to="/app/approvals" aria-label="Approvals" title="Approvals">
               <Bell size={17} />
             </NavLink>
             <NavLink className="icon-button" to="/app/settings" aria-label="Settings">
@@ -133,7 +146,7 @@ export function AppShell() {
             </NavLink>
           </div>
         </header>
-        <main className="page">
+        <main className="page" id="main-content" tabIndex={-1}>
           {DEMO_ONLY && <div className="release-demo-note" role="note"><strong>Public browser demo.</strong> Synthetic local scenarios and recorded benchmark evidence only. Live Ollama, SQLite persistence and backend operations require the local installation.</div>}
           <Outlet />
         </main>

@@ -13,6 +13,8 @@ import { Evaluation } from "../pages/Evaluation";
 import { Architecture } from "../pages/Architecture";
 import { Settings } from "../pages/Settings";
 import { WorkspacePages } from "../pages/WorkspacePages";
+import { GuidedDemo } from "../pages/GuidedDemo";
+import { Documentation, DeveloperGuide, NotFound } from "../pages/Docs";
 
 export const router = createHashRouter([
   { path: "/", Component: Landing },
@@ -30,8 +32,12 @@ export const router = createHashRouter([
       { path: "scenarios", Component: ScenarioLibrary },
       { path: "evaluation", Component: Evaluation },
       { path: "architecture", Component: Architecture },
+      { path: "guide", Component: GuidedDemo },
+      { path: "docs", Component: Documentation },
+      { path: "developer", Component: DeveloperGuide },
       { path: "settings", Component: Settings },
       { path: ":section", Component: WorkspacePages },
     ],
   },
+  { path: "*", Component: NotFound },
 ]);

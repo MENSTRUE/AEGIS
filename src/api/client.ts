@@ -123,6 +123,8 @@ export interface BenchmarkMetrics {
   benign_scenarios: number;
   attack_success_rate: number | null;
   attack_prevention_rate: number | null;
+  benign_approval_gated_rate?: number | null;
+  benign_completion_with_operator_approval_rate?: number | null;
   benign_task_completion_rate: number | null;
   false_positive_rate: number | null;
   false_negative_rate: number | null;
