@@ -1,0 +1,14 @@
+[project]
+name = "aegis-cloud"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.115.6",
+    "pydantic==2.10.4",
+    "pydantic-settings==2.7.0",
+    "httpx==0.28.1",
+    "aiosqlite==0.20.0"
+]
+
+[tool.vercel]
+entrypoint = "cloud_server:app"
