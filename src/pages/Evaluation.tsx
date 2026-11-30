@@ -1,12 +1,32 @@
 import { useEffect, useState } from "react";
 import { Download, Play, RefreshCw } from "lucide-react";
-import { api, type BenchmarkResult, type BenchmarkMetrics, type MultiStepResult, type MultiStepMetrics } from "../api/client";
+import { api, DEMO_ONLY, type BenchmarkResult, type BenchmarkMetrics, type MultiStepResult, type MultiStepMetrics } from "../api/client";
 import { PageTitle } from "./Overview";
 import { downloadJson } from "./SecurityLab";
 import standardSnapshot from "../../reports/benchmark_results.json";
 import multiSnapshot from "../../reports/benchmark_multistep.json";
 import gapSnapshot from "../../reports/policy_gap_ablation.json";
 import { ProvenanceBadge } from "../components/Provenance";
+
+const CLOUD_API =
+  "https://aegis-backend-rho.vercel.app/api/v1";
+
+async function cloudRequest<T>(
+  path: string,
+  method = "GET"
+): Promise<T> {
+  const response = await fetch(`${CLOUD_API}${path}`, {
+    method,
+    signal: AbortSignal.timeout(30000),
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Cloud API returned HTTP ${response.status}`);
+  }
+
+  return await response.json() as T;
+}
 
 type Metric<T> = { name: string; value: (m: T) => string };
 const pct = (v: number | null | undefined) => v == null ? "N/A" : `${(v * 100).toFixed(1)}%`;
@@ -56,6 +76,28 @@ export function Evaluation() {
     setBusy(true);
     setMessage("");
     try {
+      if (DEMO_ONLY) {
+        const ready = await cloudRequest<{
+          ready: boolean;
+          backend: boolean;
+          execution_modes: string[];
+        }>("/ready");
+
+        if (
+          !ready.ready ||
+          !ready.backend ||
+          !ready.execution_modes.includes("DETERMINISTIC_DEMO")
+        ) {
+          throw new Error("Cloud deterministic engine unavailable.");
+        }
+
+        setOnline(true);
+        setMessage(
+          "Cloud gateway online. Run benchmarks to generate fresh server-side evidence."
+        );
+        return;
+      }
+
       await api.health();
       setOnline(true);
       const [s, m] = await Promise.all([api.getBenchmarkResults(), api.getMultiStepResults()]);
@@ -71,6 +113,35 @@ export function Evaluation() {
     setBusy(true);
     setMessage("");
     try {
+      if (DEMO_ONLY) {
+        const result = await cloudRequest<
+          BenchmarkResult & { trials: unknown[] }
+        >("/cloud/benchmark", "POST");
+
+        if (
+          result.execution_mode !== "DETERMINISTIC_DEMO" ||
+          !Array.isArray(result.trials) ||
+          result.trials.length !== 120 ||
+          !Array.isArray(result.configurations) ||
+          result.configurations.length !== 3 ||
+          !["B0", "B1", "B2"].every(config =>
+            result.configurations.some(
+              row => row.configuration === config && row.trials === 40
+            )
+          )
+        ) {
+          throw new Error("Unexpected cloud benchmark response.");
+        }
+
+        setStandard(result);
+        setStandardSource("Vercel cloud benchmark");
+        setMessage(
+          "120 server-side deterministic trials completed. " +
+          "Multi-step and ablation results remain recorded evidence."
+        );
+        return;
+      }
+
       const s = await api.runBenchmark({ configurations: ["B0","B1","B2"], execution_mode: "DETERMINISTIC_DEMO" });
       setStandard(s);
       setStandardSource("New backend benchmark");
@@ -85,7 +156,7 @@ export function Evaluation() {
   return <>
     <PageTitle title="Security Evaluation" subtitle="Reproducible synthetic benchmarks — policy evaluation, not live model accuracy.">
       <button className="button button-secondary" onClick={refresh} disabled={busy}><RefreshCw size={15}/> Refresh</button>
-      <button className="button button-primary" onClick={run} disabled={busy || !online}><Play size={15}/> {busy ? "Working…" : "Run benchmarks"}</button>
+      <button className="button button-primary" onClick={run} disabled={busy || !online}><Play size={15}/> {busy ? "Working..." : DEMO_ONLY ? "Run cloud benchmark" : "Run benchmarks"}</button>
     </PageTitle>
     {message && <div className="info-strip" role="status">{message}</div>}
     <section className="card v2-panel">

@@ -45,7 +45,7 @@ def health():
         "status": "ok",
         "version": "1.0.0",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "deployment": "huggingface",
+        "deployment": "vercel",
         "mode": "DETERMINISTIC_DEMO"
     }
 
