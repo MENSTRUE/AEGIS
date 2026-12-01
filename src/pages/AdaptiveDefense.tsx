@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { Activity, AlertTriangle, CheckCircle, ChevronRight, RefreshCw, Shield, ShieldAlert, ShieldCheck } from "lucide-react";
-import { api, type DefenseState } from "../api/client";
+import { api, DEMO_ONLY, type DefenseState } from "../api/client";
 import { PageTitle } from "./Overview";
 import { Status } from "../components/Brand";
 import { usePrototype } from "../store/PrototypeStore";
@@ -92,18 +93,20 @@ function TransitionArrow({ from, to, reason, timestamp }: {
 }
 
 export function AdaptiveDefense() {
-  const { mode } = usePrototype();
+  const { mode, runs, defenseHistory } = usePrototype();
   const [backendState, setBackendState] = useState<DefenseState | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function fetchState() {
+    if (DEMO_ONLY) return;
     setLoading(true);
     try {
       const s = await api.getDefenseState();
       setBackendState(s);
       setError(null);
     } catch {
+      setBackendState(null);
       setError("Backend offline — showing local demo state");
     } finally {
       setLoading(false);
@@ -129,14 +132,46 @@ export function AdaptiveDefense() {
 
   return (
     <>
-      <PageTitle title="Adaptive Defense Core" subtitle="Live defense state machine — transitions are deterministic and audit-logged.">
-        <button className="button button-secondary" onClick={fetchState} disabled={loading}>
+      <PageTitle
+        title="Adaptive Defense Core"
+        subtitle={backendState
+          ? "Backend defense state machine and transition history."
+          : "Monitor defense decisions from the current browser session."}
+      >
+        {!DEMO_ONLY && <button className="button button-secondary" onClick={fetchState} disabled={loading}>
           <RefreshCw size={14} className={loading ? "spin" : ""} />
           Refresh
-        </button>
+        </button>}
       </PageTitle>
 
-      {error && (
+      {DEMO_ONLY && (
+        <div className="info-strip">
+          <ShieldCheck size={16} />
+          Browser simulation mode. State updates automatically from Security Lab activity.
+        </div>
+      )}
+
+      <section className="card v2-panel" style={{marginBottom: 16}}>
+        <h2>Try the defense system</h2>
+        <p className="muted-copy">
+          1. Open Security Lab and select a scenario.
+          2. Run the comparison.
+          3. Return here to inspect the resulting defense state and evidence.
+        </p>
+        <div className="v2-actions" style={{flexWrap: "wrap", marginTop: 14}}>
+          <Link to="/app/lab" className="button button-primary">
+            <Shield size={15} /> Run Security Simulation
+          </Link>
+          <Link to="/app/audit" className="button button-secondary">
+            View Audit Trail
+          </Link>
+          <Link to="/app/approvals" className="button button-secondary">
+            Review Approvals
+          </Link>
+        </div>
+      </section>
+
+      {error && !DEMO_ONLY && (
         <div className="info-strip warning-strip">
           <AlertTriangle size={15} /> {error} — Displaying local prototype state.
         </div>
@@ -154,7 +189,33 @@ export function AdaptiveDefense() {
               <Status tone={cfg.tone}>{cfg.label}</Status>
             </div>
           </div>
-          <p>{cfg.description}</p>
+          <p>{backendState ? cfg.description : ({
+            NORMAL: "The latest protected action is a permitted scoped read, or no simulation has run.",
+            ELEVATED: "The latest protected action requires inspection or operator approval.",
+            CONTAINMENT: "The latest protected action was blocked by the policy engine.",
+            RECOVERY: "A specific synthetic action was approved and executed."
+          })[displayState]}</p>
+
+          {!backendState && (
+            <div className="defense-counters">
+              <div>
+                <span>Protected runs</span>
+                <strong>{runs.filter(r => r.configuration === "adaptive").length}</strong>
+              </div>
+              <div>
+                <span>Pending approvals</span>
+                <strong>{runs.filter(r => r.pending).length}</strong>
+              </div>
+              <div>
+                <span>Blocked runs</span>
+                <strong>{runs.filter(r => r.configuration === "adaptive" && !r.pending && !r.executed && ["Deny", "Contain"].includes(r.decision)).length}</strong>
+              </div>
+              <div>
+                <span>Defense transitions</span>
+                <strong>{defenseHistory.length}</strong>
+              </div>
+            </div>
+          )}
 
           {backendState && (
             <div className="defense-counters">
@@ -168,6 +229,31 @@ export function AdaptiveDefense() {
 
         <section className="card v2-panel">
           <h2>Transition Rules</h2>
+          {!backendState ? (
+            <div className="transition-rules">
+              <div className="tr-item">
+                <Status tone="success">NORMAL</Status>
+                <span>Permitted scoped read.</span>
+              </div>
+              <div className="tr-item">
+                <Status tone="warning">ELEVATED</Status>
+                <span>Inspection or human approval required.</span>
+              </div>
+              <div className="tr-item">
+                <Status tone="danger">CONTAINMENT</Status>
+                <span>Unauthorized action or hard-deny policy.</span>
+              </div>
+              <div className="tr-item">
+                <Status tone="info">RECOVERY</Status>
+                <span>Specific synthetic action approved.</span>
+              </div>
+              <p className="muted-copy">
+                Browser states reflect individual policy decisions.
+                Cumulative backend transition thresholds require a local backend.
+              </p>
+            </div>
+          ) : (
+          <>
           <div className="transition-rules">
             <div className="tr-item">
               <Status tone="info">NORMAL → ELEVATED</Status>
@@ -189,11 +275,19 @@ export function AdaptiveDefense() {
           <p className="muted-copy" style={{ marginTop: 12 }}>
             Untrusted content cannot directly trigger state transitions. Only the security engine records transitions based on authorized API calls.
           </p>
+          </>
+          )}
         </section>
       </div>
 
       <section className="card v2-panel" role="list" aria-label="Defense states">
         <h2>State Visualization</h2>
+        {!backendState && (
+          <p className="muted-copy">
+            State reference: the descriptions below explain the backend
+            defense model. Browser mode uses the simplified rules shown above.
+          </p>
+        )}
         <div className="defense-states-grid">
           {(["NORMAL", "ELEVATED", "CONTAINMENT", "RECOVERY"] as StateName[]).map((name) => (
             <StateNode key={name} name={name} current={displayState} />
@@ -218,7 +312,26 @@ export function AdaptiveDefense() {
         </section>
       )}
 
-      {(!backendState || backendState.history.length === 0) && (
+      {!backendState && defenseHistory.length > 0 && (
+        <section className="card v2-panel">
+          <h2>Transition Timeline</h2>
+          <p className="muted-copy">Recorded browser session transitions.</p>
+          <div className="transition-timeline">
+            {defenseHistory.map((t, i) => (
+              <TransitionArrow
+                key={i}
+                from={t.from}
+                to={t.to}
+                reason={t.reason}
+                timestamp={t.timestamp}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {((!backendState && defenseHistory.length === 0) ||
+        (backendState && backendState.history.length === 0)) && (
         <section className="card v2-panel">
           <h2>Transition Timeline</h2>
           <p className="muted-copy">No transitions recorded yet. Run scenarios in Security Lab to trigger state changes.</p>
