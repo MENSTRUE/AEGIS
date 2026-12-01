@@ -100,12 +100,22 @@ function ApprovalCard({approval, onResolve}: {approval: ApprovalRecord; onResolv
 
 export function Approvals() {
   const {runs, decide} = usePrototype();
-  const localItems = runs.filter(r => r.decision === 'Require Approval');
+
 
   const [backendApprovals, setBackendApprovals] = useState<ApprovalRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [backendAvailable, setBackendAvailable] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>('PENDING');
+
+  const localItems = runs.filter(r => {
+    if (r.decision !== 'Require Approval') return false;
+    if (statusFilter === 'ALL') return true;
+    if (statusFilter === 'PENDING') return r.pending;
+    if (statusFilter === 'EXECUTED') return !r.pending && r.executed;
+    if (statusFilter === 'REJECTED') return !r.pending && !r.executed;
+    return false;
+  });
+
 
   async function fetchApprovals() {
     setLoading(true);

@@ -34,3 +34,24 @@ export function resolve(run:Run,approved:boolean,policies:SecurityPolicy[]):Run 
  const next=allowed?execute(run.mission,[], 'baseline',run.id):run;
  return {...run,after:next.after,executed:allowed,pending:false,mode:allowed?'Recover':'Restrict',reason:allowed?'Specific synthetic action approved':'Rejected or policy changed',event:{...run.event,id:`evt-${run.id}-resolution`,time:new Date().toISOString(),result:allowed?'Approved and executed':'Not executed',summary:allowed?'Specific action approved':'Rejected or policy changed',decision:allowed?'Allow':'Deny'}};
 }
+
+
+export function cancelPendingRun(run: Run, ids: readonly string[]): Run {
+ if (!run.pending || !ids.includes(run.id)) return run;
+ const reason = 'Cancelled by operator when clearing Security Lab';
+ return {
+  ...run,
+  pending: false,
+  executed: false,
+  after: {...run.before},
+  reason,
+  event: {
+   ...run.event,
+   id: `evt-${run.id}-cancelled`,
+   time: new Date().toISOString(),
+   summary: reason,
+   decision: 'Deny',
+   result: 'Cancelled without execution'
+  }
+ };
+}

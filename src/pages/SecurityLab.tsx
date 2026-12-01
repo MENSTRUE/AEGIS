@@ -221,7 +221,7 @@ function BackendRunCard({
 
 // ── Main SecurityLab ───────────────────────────────────────────────────────
 export function SecurityLab() {
-  const { run: localRun, runs: localRuns, mode, policies } = usePrototype();
+  const { run: localRun, runs: localRuns, mode, policies, cancelPending } = usePrototype();
   const [searchParams] = useSearchParams();
 
   // State
@@ -496,7 +496,10 @@ export function SecurityLab() {
               </button>
               <button
                 className="button button-secondary"
-                onClick={() => setLocalPair([])}
+                onClick={() => {
+                  cancelPending(localPair);
+                  setLocalPair([]);
+                }}
               >
                 <RotateCcw size={14} /> Clear
               </button>
