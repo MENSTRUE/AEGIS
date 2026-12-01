@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { api, type RunRecord, type ScenarioRecord, type ExecutionMode } from "../api/client";
 import { missions, type Run } from "../security/engine";
+import { browserScenarioIndex } from "../security/scenarioLibrary";
 import { usePrototype } from "../store/PrototypeStore";
 import { PageTitle } from "./Overview";
 import { DefenseCore } from "../components/DefenseCore";
@@ -240,7 +241,9 @@ export function SecurityLab() {
 
   // Local demo state (for when backend is offline)
   const [localPair, setLocalPair] = useState<string[]>([]);
-  const [localScenario, setLocalScenario] = useState(0);
+  const [localScenario, setLocalScenario] = useState(
+    () => browserScenarioIndex(searchParams.get("localScenario"))
+  );
   const [runError, setRunError] = useState("");
   const localSelected = localPair.map((id) => localRuns.find((r) => r.id === id));
 
@@ -252,6 +255,7 @@ export function SecurityLab() {
 
   // Load scenarios from backend
   useEffect(() => {
+    if (searchParams.has("localScenario")) return;
     api
       .listScenarios()
       .then((s) => {
@@ -409,6 +413,7 @@ export function SecurityLab() {
             <label>
               Scenario (local demo)
               <select
+                value={localScenario}
                 onChange={(e) => {
                   const idx = parseInt(e.target.value);
                   setLocalScenario(idx);

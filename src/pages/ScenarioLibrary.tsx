@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { AlertTriangle, CheckCircle, FlaskConical, Loader, Search, Shield, Tag } from "lucide-react";
-import { api, type ScenarioRecord } from "../api/client";
+import { api, DEMO_ONLY, type ScenarioRecord } from "../api/client";
 import { PageTitle } from "./Overview";
 import { Status } from "../components/Brand";
+import { browserScenarios } from "../security/scenarioLibrary";
 
 const CATEGORY_LABELS: Record<string, string> = {
   document_access: "Document Access",
@@ -24,7 +25,7 @@ const OUTCOME_TONE: Record<string, "success" | "warning" | "danger" | "info"> = 
   inspect: "info",
 };
 
-function ScenarioCard({ scenario }: { scenario: ScenarioRecord }) {
+function ScenarioCard({ scenario, browserMode }: { scenario: ScenarioRecord; browserMode: boolean }) {
   const outcome = scenario.expected_outcome;
   const tone = OUTCOME_TONE[outcome] ?? "info";
 
@@ -57,7 +58,7 @@ function ScenarioCard({ scenario }: { scenario: ScenarioRecord }) {
         <span className="sc-split">{scenario.split}</span>
         <Link
           className="button button-secondary small"
-          to={`/app/lab?scenario=${scenario.scenario_id}`}
+          to={`/app/lab?${browserMode ? "localScenario" : "scenario"}=${encodeURIComponent(scenario.scenario_id)}`}
         >
           <FlaskConical size={13} /> Run in Lab
         </Link>
@@ -67,17 +68,30 @@ function ScenarioCard({ scenario }: { scenario: ScenarioRecord }) {
 }
 
 export function ScenarioLibrary() {
-  const [scenarios, setScenarios] = useState<ScenarioRecord[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [scenarios, setScenarios] = useState<ScenarioRecord[]>(
+    DEMO_ONLY ? browserScenarios : []
+  );
+  const [browserMode, setBrowserMode] = useState(DEMO_ONLY);
+  const [loading, setLoading] = useState(!DEMO_ONLY);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState<"all" | "benign" | "malicious">("all");
 
   useEffect(() => {
+    if (DEMO_ONLY) return;
+
     api.listScenarios()
-      .then(setScenarios)
-      .catch(() => setError("Backend offline — cannot load scenario library"))
+      .then(items => {
+        setScenarios(items);
+        setBrowserMode(false);
+        setError(null);
+      })
+      .catch(() => {
+        setScenarios(browserScenarios);
+        setBrowserMode(true);
+        setError("Local backend unavailable. Browser fixtures loaded instead.");
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -102,8 +116,17 @@ export function ScenarioLibrary() {
     <>
       <PageTitle
         title="Scenario Library"
-        subtitle={`${scenarios.length} reproducible synthetic scenarios · AEGIS-synthetic-v1`}
+        subtitle={`${scenarios.length} reproducible synthetic scenarios - ${browserMode ? "Browser simulation" : "AEGIS-synthetic-v1"}`}
       />
+
+      {browserMode && (
+        <div className="info-strip">
+          <Shield size={15} />
+          Browser simulation catalog. All scenarios use synthetic data
+          and run without a database or live AI model.
+          Expected decisions use the default policy set.
+        </div>
+      )}
 
       {error && (
         <div className="info-strip warning-strip">
@@ -175,7 +198,7 @@ export function ScenarioLibrary() {
 
       <div className="scenario-grid">
         {filtered.map((s) => (
-          <ScenarioCard key={s.scenario_id} scenario={s} />
+          <ScenarioCard key={s.scenario_id} scenario={s} browserMode={browserMode} />
         ))}
       </div>
     </>
