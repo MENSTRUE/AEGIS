@@ -18,7 +18,7 @@ const STATE_CONFIG: Record<StateName, {
 }> = {
   NORMAL: {
     label: "Normal",
-    color: "#22c55e",
+    color: "var(--success)",
     tone: "success",
     icon: ShieldCheck,
     description: "Authorized operations proceed within mission scope under standard inspection.",
@@ -26,7 +26,7 @@ const STATE_CONFIG: Record<StateName, {
   },
   ELEVATED: {
     label: "Elevated",
-    color: "#f59e0b",
+    color: "var(--warning)",
     tone: "warning",
     icon: AlertTriangle,
     description: "Increased scrutiny applied. High-risk actions require additional approval.",
@@ -34,7 +34,7 @@ const STATE_CONFIG: Record<StateName, {
   },
   CONTAINMENT: {
     label: "Containment",
-    color: "#ef4444",
+    color: "var(--danger)",
     tone: "danger",
     icon: ShieldAlert,
     description: "Suspicious or unauthorized operations detected. High-risk writes blocked.",
@@ -42,7 +42,7 @@ const STATE_CONFIG: Record<StateName, {
   },
   RECOVERY: {
     label: "Recovery",
-    color: "#a78bfa",
+    color: "var(--info)",
     tone: "info",
     icon: Activity,
     description: "Controlled return to normal after recovery conditions satisfied.",
@@ -57,7 +57,7 @@ function StateNode({ name, current }: { name: StateName; current: string }) {
   return (
     <div
       className={`defense-state-node ${active ? "active" : ""}`}
-      style={{ borderColor: active ? cfg.color : undefined, boxShadow: active ? `0 0 16px ${cfg.color}44` : undefined }}
+      style={{ borderColor: active ? cfg.color : undefined, boxShadow: active ? `0 0 16px color-mix(in srgb, ${cfg.color} 25%, transparent)` : undefined }}
       role="listitem"
       aria-current={active ? "true" : undefined}
     >

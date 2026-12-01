@@ -13,9 +13,9 @@ function StatusRow({ label, ok, detail, localOnly = false }: { label: string; ok
       ) : ok === null ? (
         <Loader size={15} className="spin" />
       ) : ok ? (
-        <CheckCircle size={15} style={{ color: "#22c55e" }} />
+        <CheckCircle size={15} style={{ color: "var(--success)" }} />
       ) : (
-        <XCircle size={15} style={{ color: "#ef4444" }} />
+        <XCircle size={15} style={{ color: "var(--danger)" }} />
       )}
       <span className="ssl-label">{label}</span>
       {localOnly ? (

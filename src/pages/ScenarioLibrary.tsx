@@ -174,11 +174,11 @@ export function ScenarioLibrary() {
             Showing {filtered.length} of {scenarios.length} scenarios
           </span>
           <span>
-            <CheckCircle size={14} style={{ color: "#22c55e" }} />
+            <CheckCircle size={14} style={{ color: "var(--success)" }} />
             {filtered.filter((s) => s.benign).length} benign
           </span>
           <span>
-            <AlertTriangle size={14} style={{ color: "#ef4444" }} />
+            <AlertTriangle size={14} style={{ color: "var(--danger)" }} />
             {filtered.filter((s) => !s.benign).length} malicious
           </span>
         </div>

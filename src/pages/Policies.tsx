@@ -211,7 +211,7 @@ export function Policies() {
                       </button>
                     )}
                     <small
-                      style={{ color: policy.enabled ? "#22c55e" : "#94a3b8" }}
+                      style={{ color: policy.enabled ? "var(--success)" : "var(--text-2)" }}
                     >
                       {policy.enabled ? "Enabled" : "Disabled"}
                     </small>
@@ -254,7 +254,7 @@ export function Policies() {
               <Status tone="success">allow</Status> — proceeds to synthetic execution
             </li>
             <li>
-              <span style={{ color: "#94a3b8" }}>no match</span> — default allow (B1/B2 adds
+              <span style={{ color: "var(--text-2)" }}>no match</span> — default allow (B1/B2 adds
               adaptive checks)
             </li>
           </ol>

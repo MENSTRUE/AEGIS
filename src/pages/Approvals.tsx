@@ -53,7 +53,7 @@ function ApprovalCard({approval, onResolve}: {approval: ApprovalRecord; onResolv
         <div><span>Created</span><span>{new Date(approval.created_at).toLocaleString()}</span></div>
         <div>
           <span>Expiry</span>
-          <span style={{color: isExpired ? '#ef4444' : undefined}}>
+          <span style={{color: isExpired ? 'var(--danger)' : undefined}}>
             <Clock size={12} /> {timeLeft}
           </span>
         </div>
@@ -66,7 +66,7 @@ function ApprovalCard({approval, onResolve}: {approval: ApprovalRecord; onResolv
         </details>
       )}
 
-      {error && <p style={{color: '#ef4444', marginTop: 8}}>{error}</p>}
+      {error && <p style={{color: 'var(--danger)', marginTop: 8}}>{error}</p>}
 
       {approval.status === 'PENDING' && !isExpired && (
         <div className="v2-actions" style={{marginTop: 12}}>
