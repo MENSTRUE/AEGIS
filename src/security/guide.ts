@@ -11,7 +11,7 @@ export type Provenance = 'browser-simulation' | 'recorded-benchmark' | 'backend-
 export const provenanceLabels: Record<Provenance, { label: string; detail: string }> = {
   'browser-simulation': { label: 'Browser simulation', detail: 'Computed now, in your browser, by the TypeScript policy engine on synthetic data. No AI model is involved.' },
   'recorded-benchmark': { label: 'Recorded benchmark', detail: 'Measured earlier on a developer machine and bundled with this site as JSON. Not recomputed here.' },
-  'backend-deterministic': { label: 'Backend deterministic', detail: 'Produced by the FastAPI engine with scripted proposals. Requires the local installation.' },
+  'backend-deterministic': { label: 'Backend deterministic', detail: 'Produced by the FastAPI engine on the cloud gateway or local backend. Not live AI inference.' },
   'live-local-ai': { label: 'Live local AI', detail: 'Produced by a local Ollama model. Requires the local installation; never available on the public site.' },
 };
 

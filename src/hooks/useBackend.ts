@@ -15,22 +15,46 @@ export interface BackendState {
   recheck: () => void;
 }
 
-export function useBackend(pollInterval = 30000): BackendState {
+export function useBackend(pollInterval = 30000, allowCloud = false): BackendState {
   const [status, setStatus] = useState<BackendStatus>("unknown");
   const [ready, setReady] = useState<ReadyResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
 
   const check = useCallback(async () => {
-    if (DEMO_ONLY) {
+    if (DEMO_ONLY && !allowCloud) {
       setStatus("offline"); setReady(null); setError("Public browser demo — backend disabled");
       return;
     }
     setChecking(true);
     try {
-      const r = await api.ready();
+      let r: ReadyResponse;
+
+      if (DEMO_ONLY && allowCloud) {
+        const response = await fetch(
+          "https://aegis-backend-rho.vercel.app/api/v1/ready",
+          { signal: AbortSignal.timeout(15000) }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Cloud API HTTP ${response.status}`);
+        }
+
+        r = await response.json() as ReadyResponse;
+
+        if (!r.ready || !r.backend ||
+            !r.execution_modes.includes("DETERMINISTIC_DEMO")) {
+          throw new Error("Cloud gateway not ready");
+        }
+      } else {
+        r = await api.ready();
+      }
       setReady(r);
-      if (!r.ollama || !r.model_available) {
+      if (DEMO_ONLY && allowCloud) {
+        setStatus("online");
+      } else if (!r.backend) {
+        setStatus("offline");
+      } else if (!r.ollama || !r.model_available) {
         setStatus("degraded");
       } else {
         setStatus("online");
@@ -43,7 +67,7 @@ export function useBackend(pollInterval = 30000): BackendState {
     } finally {
       setChecking(false);
     }
-  }, []);
+  }, [allowCloud]);
 
   useEffect(() => {
     check();

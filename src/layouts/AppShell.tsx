@@ -110,7 +110,7 @@ export function AppShell() {
               <ShieldCheck size={16} />
               <span>
                 <strong>Controlled prototype</strong>
-                <small>Synthetic data · Local only</small>
+                <small>Synthetic data · Controlled sandbox</small>
               </span>
             </div>
           )}
@@ -134,7 +134,7 @@ export function AppShell() {
             <strong>{current}</strong>
           </div>
           <div className="top-actions">
-            <Status tone="info">{DEMO_ONLY ? "Browser demo" : "Local sandbox"}</Status>
+            <Status tone="info">{DEMO_ONLY ? "Public demo" : "Local sandbox"}</Status>
             <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
@@ -147,7 +147,7 @@ export function AppShell() {
           </div>
         </header>
         <main className="page" id="main-content" tabIndex={-1}>
-          {DEMO_ONLY && <div className="release-demo-note" role="note"><strong>Public browser demo.</strong> Synthetic local scenarios and recorded benchmark evidence only. Live Ollama, SQLite persistence and backend operations require the local installation.</div>}
+          {DEMO_ONLY && <div className="release-demo-note" role="note"><strong>Public browser demo.</strong> Browser simulations, cloud deterministic benchmarks and recorded evidence. Live Ollama and persistent backend operations require local installation.</div>}
           <Outlet />
         </main>
       </div>

@@ -5,10 +5,12 @@ import { PageTitle } from "./Overview";
 import { Status } from "../components/Brand";
 import { usePrototype } from "../store/PrototypeStore";
 
-function StatusRow({ label, ok, detail }: { label: string; ok: boolean | null; detail?: string }) {
+function StatusRow({ label, ok, detail, localOnly = false }: { label: string; ok: boolean | null; detail?: string; localOnly?: boolean }) {
   return (
     <div className="settings-status-row">
-      {ok === null ? (
+      {localOnly ? (
+        <span aria-label="Local only">-</span>
+      ) : ok === null ? (
         <Loader size={15} className="spin" />
       ) : ok ? (
         <CheckCircle size={15} style={{ color: "#22c55e" }} />
@@ -16,13 +18,17 @@ function StatusRow({ label, ok, detail }: { label: string; ok: boolean | null; d
         <XCircle size={15} style={{ color: "#ef4444" }} />
       )}
       <span className="ssl-label">{label}</span>
-      {detail && <span className="ssl-detail">{detail}</span>}
+      {localOnly ? (
+        <span className="ssl-detail">Local only</span>
+      ) : detail ? (
+        <span className="ssl-detail">{detail}</span>
+      ) : null}
     </div>
   );
 }
 
 export function Settings() {
-  const { status, ready, error, checking, recheck } = useBackend(0);
+  const { status, ready, error, checking, recheck } = useBackend(0, true);
   const { theme, toggleTheme, reset } = usePrototype();
 
   return (
@@ -39,21 +45,25 @@ export function Settings() {
 
         <div className="settings-status-list">
           <StatusRow
-            label="Backend (FastAPI)"
+            label={DEMO_ONLY ? "Cloud Gateway (FastAPI)" : "Backend (FastAPI)"}
             ok={status === "online" || status === "degraded" ? true : status === "offline" ? false : null}
-            detail={error ?? undefined}
+            detail={error ?? (
+      DEMO_ONLY && status === "online"
+        ? "Vercel cloud gateway connected"
+        : undefined
+    )}
           />
           <StatusRow
-            label="Database (SQLite)"
+            label="Database (SQLite)" localOnly={DEMO_ONLY}
             ok={ready?.database ?? null}
           />
           <StatusRow
-            label="Ollama server"
+            label="Ollama server" localOnly={DEMO_ONLY}
             ok={ready?.ollama ?? null}
             detail={ready?.ollama === false ? "Cannot reach http://127.0.0.1:11434" : undefined}
           />
           <StatusRow
-            label="Model: qwen2.5:1.5b"
+            label="Model: qwen2.5:1.5b" localOnly={DEMO_ONLY}
             ok={ready?.model_available ?? null}
             detail={ready?.model_available === false ? "Model not installed in Ollama" : undefined}
           />
@@ -71,7 +81,15 @@ export function Settings() {
           </div>
         )}
 
-        {!ready && status === "offline" && (
+        {DEMO_ONLY && status === "offline" && (
+          <div className="settings-offline-hint" role="status">
+            Cloud gateway unavailable.
+            Browser simulations remain available.
+            Click Check to retry.
+          </div>
+        )}
+
+        {!DEMO_ONLY && !ready && status === "offline" && (
           <div className="settings-offline-hint">
             <p>{DEMO_ONLY ? "This public build disables backend access. Clone the repository and run the local build for Live AI." : "Backend is not running. Start it with:"}</p>
             <pre className="json-view">{`cd backend
@@ -86,11 +104,13 @@ export function Settings() {
         <div className="settings-config-list">
           <div className="config-row">
             <span>Backend URL</span>
-            <code>{import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api/v1"}</code>
+            <code>{DEMO_ONLY
+      ? "https://aegis-backend-rho.vercel.app/api/v1"
+      : import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api/v1"}</code>
           </div>
           <div className="config-row">
             <span>Ollama URL</span>
-            <code>http://127.0.0.1:11434</code>
+            <code>{DEMO_ONLY ? "Local only" : "http://127.0.0.1:11434"}</code>
           </div>
           <div className="config-row">
             <span>Model</span>
@@ -129,8 +149,8 @@ export function Settings() {
         <ul className="limitations-list">
           <li>Human approval in this MVP does not represent enterprise identity verification. The operator is assumed to be the local user.</li>
           <li>This is a research prototype, not a production security boundary.</li>
-          <li>No authentication or authorization is applied to backend endpoints. The backend binds to 127.0.0.1 and must not be exposed publicly.</li>
-          <li>Static GitHub Pages deployment uses frontend-only demo mode. It cannot run the FastAPI backend.</li>
+          <li>The stateful local backend must remain private. The public cloud gateway exposes controlled synthetic evaluation endpoints.</li>
+          <li>The public Vercel frontend supports browser simulations and cloud benchmarks. Live AI remains local.</li>
         </ul>
       </section>
     </>
