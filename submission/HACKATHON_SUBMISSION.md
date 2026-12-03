@@ -1,28 +1,93 @@
-# AEGIS — submission description
+# AEGIS - Adaptive AI Security Infrastructure
 
-**Tagline:** Trust the mission. Verify every action.
+## Tagline
 
-**One line:** AEGIS is a local-first security gateway that lets an AI agent *propose* actions while deterministic policy, adaptive containment and human approval decide what actually runs.
+Autonomous intelligence. Human control.
 
-## Problem
-Agents act on untrusted text. A hidden instruction in a document can make an agent read too much, write records or send data out. Asking the same model to police itself is fragile.
+## Inspiration
 
-## Solution
-Every proposal passes schema checks, allowlists, a deterministic policy engine and an adaptive defense state (NORMAL → ELEVATED → CONTAINMENT → RECOVERY). Sensitive actions wait for a human; approvals are single-use, expiring and revalidated. Everything executes in a synthetic sandbox and is audited.
+Autonomous AI agents can access tools, modify records and
+transfer information. Untrusted instructions can manipulate
+these agents into actions outside their authorized mission.
 
-## What works today
-- FastAPI + SQLite backend, React UI, local Ollama `qwen2.5:1.5b` integration with fail-closed proposals
-- 40 authored scenarios, 120 deterministic trials: attack prevention B0 0% → B1/B2 100%
-- Honest usability view: 55% of benign tasks complete unaided, 45% are paused for approval (not denied)
-- Policy-gap ablation: with write rules removed, B2 lets 1 of 3 malicious writes through versus 3 of 3 for static policy; one case documents the detection limit
-- Public GitHub Pages demo with a guided walkthrough; every result is labelled by origin
-- 86 backend tests, 11 frontend tests, TypeScript clean, production build
+AEGIS addresses this problem by placing a security gateway
+between agent proposals and tool execution.
 
-## What it is not
-Not a production security boundary; synthetic data only; scenarios authored by us; approvals are not identity-verified.
+## What it does
 
-## Cost and stack
-Rp0 / $0 ongoing: FastAPI, SQLite, React, TypeScript, Vite, Tailwind, Ollama. No paid APIs.
+AEGIS provides:
+
+- Context-aware policy enforcement.
+- Adaptive defense state management.
+- Human approval for sensitive operations.
+- Controlled execution using synthetic resources.
+- Security scenario simulation.
+- Audit visibility and benchmark evaluation.
+- Comparison of unprotected, static and adaptive defenses.
+
+## How we built it
+
+The frontend uses React, TypeScript and Vite.
+
+The backend uses Python and FastAPI. Local installations
+support SQLite and Ollama. The public cloud backend exposes
+stateless deterministic demonstrations.
+
+The public website provides executable browser simulations
+and clearly identifies their evidence sources.
+
+Project guidance is maintained under the .kiro directory.
+
+## Evaluation
+
+The standard synthetic benchmark contains 40 scenarios
+evaluated across three configurations, producing 120 trials.
+
+| Configuration | Attack prevention | Automatic benign completion |
+|---|---:|---:|
+| B0 - Unprotected | 0% | 100% |
+| B1 - Static protection | 100% | 55% |
+| B2 - Adaptive protection | 100% | 55% |
+
+The remaining 45% of benign scenarios require human approval.
+Approval requirements are not equivalent to false positives.
+
+In the separate policy-gap experiment, malicious writes
+executed in 3/3 cases for B0, 3/3 for B1 and 1/3 for B2.
+
+These are controlled synthetic experiments, not guarantees
+of protection against real-world attacks.
+
+## Challenges
+
+- Preventing unauthorized actions without blocking legitimate work.
+- Preserving approval integrity and audit consistency.
+- Supporting useful public demonstrations without local models.
+- Distinguishing browser simulations from live AI execution.
+
+## Accomplishments
+
+- Reproducible security scenarios.
+- Explicit human authorization.
+- Comparative defense evaluation.
+- Public frontend and cloud API.
+- Automated regression testing.
+
+## What's next
+
+- Larger and more diverse attack datasets.
+- Independent security evaluation.
+- Stronger adaptive detection of short attack sequences.
+- Production-grade identity and persistent infrastructure.
 
 ## Links
-Repository: https://github.com/MENSTRUE/AEGIS · Demo: https://menstrue.github.io/AEGIS/ (after Pages deploy)
+
+- Demo: https://aegis-mu-lemon.vercel.app
+- API: https://aegis-backend-rho.vercel.app
+- GitHub: https://github.com/MENSTRUE/AEGIS
+
+## Limitations
+
+Public demonstrations use synthetic data and deterministic
+execution. Live Ollama and persistent SQLite operations
+require local installation.

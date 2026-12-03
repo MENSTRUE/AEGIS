@@ -1,14 +1,43 @@
-# Judging-criteria alignment
+# Hackathon Judging Alignment
 
-> The official criteria were not provided. This maps AEGIS to commonly used hackathon dimensions. Replace the headings with the official ones when available.
+This document maps project evidence to judging dimensions.
+It is not an official judge score or an award prediction.
 
-| Dimension | Where AEGIS shows it |
-|---|---|
-| Problem relevance | Indirect prompt injection and scope escalation in agents; `docs/THREAT_MODEL.md` |
-| Technical depth | Deterministic policy engine, adaptive state machine, approval lifecycle with revalidation, schema-constrained local LLM |
-| Working product | Live local stack plus public static demo; `scripts/verify.ps1` |
-| Innovation | Model-proposes/code-decides gateway with session-level adaptive containment; ablation that isolates when adaptation helps |
-| Evidence and rigor | Defined metrics and denominators, reproducible runs, negative result reported, no fabricated numbers |
-| UX | Guided demo, provenance badges, approvals and audit views, dark/light, responsive |
-| Feasibility and cost | Runs on a laptop GPU with 4 GB, zero paid services |
-| Honesty about limits | `docs/KNOWN_LIMITATIONS.md`, labelled simulation vs live AI |
+## Potential Value
+
+AEGIS addresses unauthorized tool execution and prompt
+injection risks in autonomous AI workflows.
+
+Evidence: Security Lab, approval controls and threat model.
+
+## Implementation
+
+React and TypeScript frontend, FastAPI backend, reproducible
+synthetic scenarios and automated regression tests.
+
+Evidence: source code, tests, CI and public API.
+
+## Quality and Design
+
+Guided demonstrations, scenario discovery, evidence labels,
+responsive layouts and light/dark appearance.
+
+Evidence: public website and manual usability testing.
+
+## Creativity
+
+AEGIS combines policy enforcement, contextual defense
+adaptation, human approval and comparative experiments.
+
+Evidence: adaptive defense and policy-gap evaluation.
+
+## Effective Use of Kiro
+
+Repository-level project guidance is stored under
+.kiro/steering.
+
+The submission-readiness specification describes final
+verification tasks. Actual completed Kiro activities must
+be recorded accurately before submission.
+
+Evidence: tracked .kiro files and verified Kiro work.

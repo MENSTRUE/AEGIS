@@ -1,5 +1,35 @@
 # AEGIS — Adaptive Agentic AI Security Platform
 
+<!-- AEGIS-SUBMISSION-START -->
+
+## Live Hackathon Demo
+
+- [Launch AEGIS](https://aegis-mu-lemon.vercel.app)
+- [Backend API](https://aegis-backend-rho.vercel.app)
+- [Backend health](https://aegis-backend-rho.vercel.app/api/v1/health)
+- [Backend readiness](https://aegis-backend-rho.vercel.app/api/v1/ready)
+- [Source repository](https://github.com/MENSTRUE/AEGIS)
+- [Hackathon submission](submission/HACKATHON_SUBMISSION.md)
+- [Judging alignment](submission/JUDGING_ALIGNMENT.md)
+- [Kiro usage](submission/KIRO_USAGE.md)
+
+### Execution modes
+
+| Mode | Availability | Description |
+|---|---|---|
+| Browser simulation | Public website | Synthetic scenarios executed by the browser policy engine |
+| Cloud deterministic | Public API | Scripted benchmark execution without a language model |
+| Recorded evidence | Public website | Previously measured benchmark results |
+| Live local AI | Local installation | FastAPI, SQLite and Ollama integration |
+
+Public demos do not require credentials or API keys.
+
+AEGIS is a controlled security research prototype, not a
+production-certified security solution.
+
+<!-- AEGIS-SUBMISSION-END -->
+
+
 **Trust the mission. Verify every action.**
 
 AEGIS is a research and evaluation platform that sits between an AI agent's *intent* and its *tools*. The agent only proposes actions. AEGIS validates each proposal, applies deterministic policies, tightens scrutiny when a session looks risky, asks a human when needed, executes only inside a synthetic sandbox, and records every decision.
@@ -10,7 +40,7 @@ AEGIS is a research and evaluation platform that sits between an AI agent's *int
 
 | Mode | Needs | What is real |
 |---|---|---|
-| **Public browser demo** — https://menstrue.github.io/AEGIS/ (after Pages deploy) | A browser | TypeScript policy engine on synthetic data and bundled recorded benchmark JSON. **No language model.** |
+| **Public browser demo** — https://aegis-mu-lemon.vercel.app/  | A browser | TypeScript policy engine on synthetic data and bundled recorded benchmark JSON. **No language model.** |
 | **Local deterministic** | Python, FastAPI | Backend engine with scripted proposals, SQLite audit log |
 | **Local live AI** | FastAPI + Ollama `qwen2.5:1.5b` | A local model proposes; the gateway still decides |
 
@@ -65,7 +95,7 @@ Public-demo build: `$env:VITE_DEMO_MODE="true"; npm run build`.
 ## Tests
 
 ```powershell
-npm test                              # 11 frontend engine tests
+npm test                              # frontend engine tests
 npm run check                         # TypeScript
 cd backend; python -m pytest tests -q # 86 backend tests
 ```
