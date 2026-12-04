@@ -1,4 +1,4 @@
-# AEGIS - Adaptive AI Security Infrastructure
+# AEGIS — Adaptive Agentic AI Security Platform
 
 ## Tagline
 

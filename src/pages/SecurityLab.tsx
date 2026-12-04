@@ -19,6 +19,7 @@ import { usePrototype } from "../store/PrototypeStore";
 import { PageTitle } from "./Overview";
 import { DefenseCore } from "../components/DefenseCore";
 import { Status } from "../components/Brand";
+import { BackendStatus } from "../components/BackendStatus";
 
 export function downloadJson(name: string, value: unknown) {
   const url = URL.createObjectURL(
@@ -335,25 +336,8 @@ export function SecurityLab() {
         </button>
       </PageTitle>
 
-      {/* Mode indicator */}
-      <div className={`info-strip ${!backendAvailable ? "warning-strip" : ""}`}>
-        {backendAvailable ? (
-          <>
-            <Zap size={15} />
-            <strong>
-              {isLiveAI
-                ? "Live Local AI — real Ollama inference · real security engine · synthetic sandbox"
-                : "Deterministic Demo — pre-scripted proposals · real security engine · synthetic sandbox"}
-            </strong>
-          </>
-        ) : (
-          <>
-            <AlertTriangle size={15} />
-            <strong>Frontend demo mode</strong> — backend offline. Using local TypeScript
-            engine with 6 fixture scenarios.
-          </>
-        )}
-      </div>
+      {/* Backend status indicator */}
+      <BackendStatus variant="lab" allowCloud />
 
       {runError && <div className="info-strip warning-strip" role="alert">{runError}</div>}
       {approvalStatus && (

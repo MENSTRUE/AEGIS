@@ -1,9 +1,10 @@
 import type {ReactNode} from 'react';
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
-import {Activity, AlertTriangle, Bot, CheckCircle, Shield, ShieldCheck, UserCheck, Wrench, Zap} from 'lucide-react';
+import {Activity, AlertTriangle, Bot, CheckCircle, Shield, ShieldCheck, UserCheck, Wrench} from 'lucide-react';
 import {usePrototype} from '../store/PrototypeStore';
 import {DefenseCore} from '../components/DefenseCore';
+import {BackendStatus} from '../components/BackendStatus';
 import {Status} from '../components/Brand';
 import {useBackend} from '../hooks/useBackend';
 import {api, type AuditEvent, type DefenseState} from '../api/client';
@@ -81,15 +82,7 @@ export function Overview() {
     <>
       <PageTitle title="Security Overview" subtitle={isLive ? 'Live backend telemetry.' : 'Local demo mode — start backend for live data.'}>
         <div className="v2-actions">
-          {isLive ? (
-            <Status tone="success">
-              <Zap size={12} /> Live backend
-            </Status>
-          ) : (
-            <Status tone="warning">
-              <AlertTriangle size={12} /> Demo mode
-            </Status>
-          )}
+          <BackendStatus variant="compact" allowCloud />
           <Link className="button button-primary" to="/app/lab">Open Security Lab</Link>
         </div>
       </PageTitle>

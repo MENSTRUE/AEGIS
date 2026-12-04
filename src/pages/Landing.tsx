@@ -27,21 +27,39 @@ export function Landing() {
         <Link to="/" className="logo-link">
           <Brand />
         </Link>
-        <nav className={menu ? "open" : ""}>
-          <a href="#product" onClick={e=>{e.preventDefault();document.getElementById("product")?.scrollIntoView({behavior:"smooth"})}}>Product</a>
-          <a href="#architecture" onClick={e=>{e.preventDefault();document.getElementById("architecture")?.scrollIntoView({behavior:"smooth"})}}>How it works</a>
-          <a href="#research" onClick={e=>{e.preventDefault();document.getElementById("research")?.scrollIntoView({behavior:"smooth"})}}>Research</a>
-          <Link to="/app/docs">Documentation</Link>
-          <Link to="/app/developer">Developer guide</Link>
+        <nav className={menu ? "open" : ""} aria-label="Main navigation">
+          <a href="#product" onClick={(e) => { 
+            e.preventDefault(); 
+            document.getElementById("product")?.scrollIntoView({ behavior: "smooth" });
+            setMenu(false);
+          }}>Product</a>
+          <a href="#architecture" onClick={(e) => { 
+            e.preventDefault(); 
+            document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" });
+            setMenu(false);
+          }}>How it works</a>
+          <a href="#research" onClick={(e) => { 
+            e.preventDefault(); 
+            document.getElementById("research")?.scrollIntoView({ behavior: "smooth" });
+            setMenu(false);
+          }}>Research</a>
+          <Link to="/app/docs" onClick={() => setMenu(false)}>Documentation</Link>
+          <Link to="/app/developer" onClick={() => setMenu(false)}>Developer guide</Link>
         </nav>
         <div className="landing-actions">
-          <button className="icon-button" onClick={toggleTheme} aria-label="Toggle theme">
+          <button className="icon-button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
             {theme === "dark" ? "☼" : "☾"}
           </button>
           <Link className="button button-primary small-launch" to="/onboarding">
             Launch app <ArrowRight size={15} />
           </Link>
-          <button className="icon-button landing-menu" onClick={() => setMenu(!menu)}>
+          <button 
+            className="icon-button landing-menu" 
+            onClick={() => setMenu(!menu)}
+            aria-expanded={menu}
+            aria-label="Toggle navigation menu"
+            aria-controls="main-navigation"
+          >
             {menu ? <X /> : <Menu />}
           </button>
         </div>
@@ -382,8 +400,8 @@ export function Landing() {
           <p>Adaptive Agentic Intelligence Security</p>
         </div>
         <div>
-          <a href="#product" onClick={e=>{e.preventDefault();document.getElementById("product")?.scrollIntoView({behavior:"smooth"})}}>Product</a>
-          <a href="#research" onClick={e=>{e.preventDefault();document.getElementById("research")?.scrollIntoView({behavior:"smooth"})}}>Research</a>
+          <a href="#product" onClick={(e) => { e.preventDefault(); document.getElementById("product")?.scrollIntoView({ behavior: "smooth" }) }}>Product</a>
+          <a href="#research" onClick={(e) => { e.preventDefault(); document.getElementById("research")?.scrollIntoView({ behavior: "smooth" }) }}>Research</a>
           <Link to="/app/docs">Documentation</Link>
           <Link to="/app/developer">Developer guide</Link>
         </div>

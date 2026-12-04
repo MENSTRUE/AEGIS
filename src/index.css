@@ -112,8 +112,11 @@
   text-decoration: none;
 }
 .icon-button {
-  width: 34px;
-  height: 34px;
+  min-width: 44px;
+  min-height: 44px;
+  width: auto;
+  height: auto;
+  padding: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -127,8 +130,8 @@
   background: var(--surface-2);
 }
 .button {
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 12px 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1349,8 +1352,9 @@
 }
 .side-nav a,
 .side-bottom > a {
-  height: 38px;
-  padding: 0 11px;
+  min-height: 44px;
+  height: auto;
+  padding: 12px 11px;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -3475,6 +3479,12 @@
   .mobile-close,
   .mobile-menu {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    cursor: pointer;
   }
   .desktop-only {
     display: none !important;
@@ -3984,6 +3994,15 @@
 .benign-badge { font-size: 12px; color: var(--success); font-weight: 600; }
 .malicious-badge { font-size: 12px; color: var(--danger); font-weight: 600; }
 .backend-run-card { border-top: 3px solid var(--border); }
+
+  /* Backend Status Component */
+  .backend-status { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 12px 0; }
+  .backend-status-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .backend-status-details { font-size: 13px; color: var(--text-2); }
+  .backend-status-overview { border-left: 4px solid var(--brand); }
+  .backend-status-lab { border-left: 4px solid var(--warning); }
+  .backend-status-compact { padding: 4px 8px; border-radius: 4px; background: var(--surface); }
+
 .brc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .brc-header h2 { margin: 0; font-size: 14px; }
 .config-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; letter-spacing: .06em; }
